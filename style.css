@@ -181,5 +181,5 @@ details.src{border:1px solid var(--line);border-radius:8px;margin:10px 0;backgro
 
 /* skills: faded illustration behind the cards */
 #skills{position:relative;overflow:hidden}
-#skills::before{content:"";position:absolute;inset:-12px;background:url(images/skills-bg.jpg) center/cover no-repeat;filter:blur(3px);opacity:.16;pointer-events:none}
+#skills::before{content:"";position:absolute;inset:-12px;background:url(images/skills-bg.jpg) center/cover no-repeat;filter:blur(2px);opacity:.22;pointer-events:none}
 #skills .wrap{position:relative}
