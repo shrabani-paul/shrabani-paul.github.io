@@ -3,7 +3,7 @@
    PICTURE: the portrait large in the opening band, and real project images on the work cards. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d1219);--ink:light-dark(#0f172a,#e7ecf3);--mute:light-dark(#4b5568,#a3adbd);
---line:light-dark(#e2e7ef,#232e3e);--card:light-dark(#f3f6fa,#131b26);
+--line:light-dark(#e2e7ef,#232e3e);--card:light-dark(#f6f7f9,#131b26);
 --blue:light-dark(#1d4ed8,#86b7ff);--cu:light-dark(#1d4ed8,#86b7ff);
 --band:#0b1626;--band2:#13233a;--sky:#8cc4ff;--hf:Manrope,"Segoe UI",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -58,14 +58,14 @@ nav .links a:hover{color:#fff;background:rgb(255 255 255/.08)}
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
 .about p{font-size:18px;line-height:1.7}
-.interests{background:var(--card);border-radius:20px;padding:28px 30px}
-.interests h3{margin-bottom:12px}
+.interests{background:linear-gradient(160deg,#13284a 0%,#0b1626 100%);color:#e8eef7;border-radius:20px;padding:28px 30px;box-shadow:0 20px 44px rgb(11 22 38/.22)}
+.interests h3{margin-bottom:12px;color:#fff}
 .interests ul{list-style:none;margin:0;padding:0}
-.interests li{padding:14px 0 14px 18px;border-top:1px solid var(--line);position:relative;margin:0}
+.interests li{padding:14px 0 14px 18px;border-top:1px solid rgb(255 255 255/.12);position:relative;margin:0}
 .interests li:first-child{border-top:0}
-.interests li::before{content:"";position:absolute;left:0;top:23px;width:7px;height:7px;border-radius:2px;background:var(--blue)}
-.interests strong{display:block;font-weight:600}
-.interests span{font-size:14.5px;color:var(--mute)}
+.interests li::before{content:"";position:absolute;left:0;top:23px;width:7px;height:7px;border-radius:2px;background:#8cc4ff}
+.interests strong{display:block;font-weight:600;color:#fff}
+.interests span{font-size:14.5px;color:#a9b9cf}
 @media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
 /* timeline (education, experience) */
 .tl{list-style:none;margin:0;padding:0}
@@ -90,7 +90,7 @@ li::marker{color:var(--blue)}
 .tags span{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink);white-space:nowrap}
 .alt .tags span{background:var(--bg)}
 /* research feature */
-.feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;background:var(--card);border-radius:24px;padding:clamp(24px,4vw,44px)}
+.feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 44px rgb(15 23 42/.07);border-radius:24px;padding:clamp(24px,4vw,44px)}
 .feature h3{font-size:clamp(21px,2.2vw,26px);line-height:1.25}
 .feature .art{position:relative}
 .feature .art .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -99,7 +99,7 @@ li::marker{color:var(--blue)}
 .feature .badge b{display:block;font:800 40px/1 var(--hf);letter-spacing:-.02em}
 .feature .badge span{font-size:13.5px;color:#b9c6d8}
 @media(max-width:820px){.feature{grid-template-columns:1fr}}
-.sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:24px;background:var(--card);border-radius:20px;padding:clamp(22px,3vw,32px)}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:24px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgb(15 23 42/.06);border-radius:20px;padding:clamp(22px,3vw,32px)}
 @media(max-width:700px){.sub{grid-template-columns:1fr}}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0;font-size:14px}
 .flow span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);white-space:nowrap}
@@ -131,7 +131,7 @@ li::marker{color:var(--blue)}
 .list li{padding:16px 0;border-top:1px solid var(--line);margin:0;max-width:none}
 .list li:first-child{border-top:0;padding-top:0}
 .list strong{font-weight:600}
-.panel{background:var(--card);border-radius:20px;padding:clamp(24px,3vw,34px)}
+.panel{background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgb(15 23 42/.06);border-radius:20px;padding:clamp(24px,3vw,34px)}
 .panel h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:18px}
 /* footer */
 footer{background:linear-gradient(rgb(7 14 28/.93),rgb(7 14 28/.93)),url(images/hero-circuit.jpg) center 80%/cover no-repeat var(--band);color:#c3d0e2;padding:clamp(48px,7vw,88px) max(5vw,16px) 28px;font-size:15.5px}
