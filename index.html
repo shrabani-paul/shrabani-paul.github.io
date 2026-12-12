@@ -146,9 +146,27 @@
   <div class="pgrid" id="projlist"></div>
 </div></section>
 
-<section class="band alt" id="skills" aria-labelledby="sk-h"><div class="wrap">
+<section class="band skillband" id="skills" aria-labelledby="sk-h"><div class="wrap">
   <h2 id="sk-h">Skills</h2>
-  <div class="skills" id="skilllist"></div>
+  <div class="hubwrap">
+    <div class="sk" id="sk0"></div>
+    <div class="hub" aria-hidden="true">
+      <svg viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="112" fill="none" stroke="#3fb3ff" stroke-width="2" stroke-dasharray="3 7" opacity=".7"/>
+        <path d="M86 32h68l54 54v68l-54 54H86l-54-54V86z" fill="#1d43b8" stroke="#3fb3ff" stroke-width="4" stroke-linejoin="round"/>
+        <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round">
+          <rect x="84" y="84" width="72" height="72" rx="8"/>
+          <rect x="100" y="100" width="40" height="40" rx="3" stroke="#3fb3ff"/>
+          <path d="M98 84V70M113 84V70M127 84V70M142 84V70M98 156v14M113 156v14M127 156v14M142 156v14M84 98H70M84 113H70M84 127H70M84 142H70M156 98h14M156 113h14M156 127h14M156 142h14"/>
+        </g>
+        <g fill="#3fb3ff"><circle cx="8" cy="120" r="6"/><circle cx="232" cy="120" r="6"/></g>
+      </svg>
+    </div>
+    <div class="sk" id="sk2"></div>
+    <div class="sk" id="sk1"></div>
+    <div class="sk" id="sk3"></div>
+    <div class="sk tools" id="sk4"></div>
+  </div>
 </div></section>
 
 <section class="band" id="awards" aria-labelledby="aw-h"><div class="wrap grid2">
@@ -202,7 +220,13 @@ const skills=[
 ];
 const $=id=>document.getElementById(id);
 $("projlist").innerHTML=projects.map(p=>{const im=pics[p.u];return `<a class="pcard" href="${p.u}"><div class="pic">${im?`<img src="images/${im[0]}" alt="${im[1]}" width="720" height="450">`:`<pre aria-hidden="true">${term}</pre>`}</div><div class="txt"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.k.map(x=>`<span>${x}</span>`).join("")}</div><span class="go">View details →</span></div></a>`}).join("");
-$("skilllist").innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
+const ic=[
+ '<rect x="9" y="9" width="22" height="22" rx="3"/><rect x="15" y="15" width="10" height="10" rx="1"/><path d="M14 9V4M20 9V4M26 9V4M14 31v5M20 31v5M26 31v5M9 14H4M9 20H4M9 26H4M31 14h5M31 20h5M31 26h5"/>',
+ '<rect x="6" y="8" width="28" height="20" rx="2"/><path d="M10 22l5-8 4 5 4-9 4 12 3-4M14 34h12M20 28v6"/>',
+ '<path d="M4 20h4l3-9 4 18 4-24 4 26 4-18 3 7h6"/>',
+ '<path d="M15 30h10M16 34h8M20 4a10 10 0 0 0-6 18c1.5 1.2 2 3 2 5h8c0-2 .5-3.8 2-5A10 10 0 0 0 20 4z"/>',
+ '<path d="M14 12l-8 8 8 8M26 12l8 8-8 8M23 8l-6 24"/>'];
+skills.forEach(([h,l],i)=>{const el=$("sk"+i);if(el)el.innerHTML=`<div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg></div><div><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join("")}</div></div>`});
 }
 </script>
 
