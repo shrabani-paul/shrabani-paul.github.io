@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature-controlled automatic fan – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering student portfolio about the temperature-controlled automatic fan. Readers see an overview, the work done, the tools used and links to more material. Formal white page with deep blue and copper accents.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">Analog electronics project</p>
+  <h1>Temperature-controlled automatic fan</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:860px;margin-left:max(0px,calc((100% - 1120px)/2))">
+<h2 style="font-size:24px;margin-bottom:10px">Overview</h2><p class="mute">I built a circuit that controls a cooling fan automatically from temperature, with no microcontroller: a thermistor senses heat, an op-amp decides when it is too hot, and a transistor switches the fan.</p>
+<h3 style="margin:26px 0 4px">How it works</h3><div class="flow"><span>Temperature rises</span><i>→</i><span>Thermistor resistance falls</span><i>→</i><span>Op-amp + input exceeds − input</span><i>→</i><span>Output (pin 6) goes HIGH</span><i>→</i><span>NPN transistor turns ON</span><i>→</i><span>Fan runs</span></div>
+<figure style="margin-top:26px"><img class="wide" src="images/temp-fan.jpg" alt="The working prototype: the fan at the front, the op-amp and transistor circuit on the breadboard with the thermistor, and a lithium-ion battery pack for power." width="784" height="593" loading="lazy"><figcaption>The working prototype: the fan at the front, the op-amp and transistor circuit on the breadboard with the thermistor, and a lithium-ion battery pack for power.</figcaption></figure>
+<h3 style="margin:26px 0 4px">What I did</h3><ul><li>Used a thermistor whose resistance falls as temperature rises, so the voltage it sets changes with heat.</li><li>Fed that voltage to the non-inverting input of an op-amp used as a comparator against the inverting input.</li><li>When the temperature rises, the non-inverting input goes above the inverting input and the op-amp output (pin 6) goes HIGH.</li><li>The HIGH output turns on an NPN transistor, so current flows from collector to emitter and the fan starts.</li><li>When the thermistor returns to normal temperature, the output goes LOW, the transistor turns off and the fan stops automatically.</li><li>Built and tested the circuit on a breadboard, mounted with the fan and battery pack on a small stand.</li></ul>
+<h3 style="margin:26px 0 4px">What I learned</h3><p class="mute">This project showed how a few analog parts can make a complete automatic control system, and how an op-amp comparator turns a slowly changing sensor signal into a clean on/off decision.</p>
+<h3 style="margin:26px 0 10px">Tools</h3><div class="tags"><span>Thermistor</span><span>Op-amp comparator</span><span>NPN transistor switch</span><span>DC fan</span><span>Lithium-ion battery pack</span><span>Breadboard prototyping</span></div>
+  <p style="margin-top:36px"><a class="btn" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkie-talkie – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering student portfolio about a pair of handheld walkie-talkies built with Arduino boards and wireless transceiver modules. Readers see photos of both units, the components inside, how the system works and how it was tested. Formal white page with deep blue and copper accents.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">Communication hardware project</p>
+  <h1>Walkie-talkie development</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:1000px;margin-left:max(0px,calc((100% - 1120px)/2))">
+
+<h2 style="font-size:24px;margin:6px 0 8px">Overview</h2>
+<p class="mute">We built two matching handheld walkie-talkies, one in a black enclosure and one in white, that let two people talk to each other wirelessly. Each unit has its own microcontroller, wireless transceiver with an external antenna, speaker, volume control, push-to-talk button, status LEDs and battery, all packed into a small hand-made box. The project took the idea from circuit design through building and enclosing the hardware to testing how clearly and how far the units could communicate.</p>
+<div class="figs2">
+<figure><img class="wide" src="images/wt-pair.jpg" alt="The two finished walkie-talkies, black and white, with antennas, LEDs and speakers visible from the top" width="675" height="900" loading="lazy"><figcaption>The finished pair. Each unit has an external antenna, a speaker, a volume knob and a row of status LEDs on top.</figcaption></figure>
+<figure><img class="wide" src="images/wt-closed.jpg" alt="Both walkie-talkies closed with green status LEDs lit" width="1000" height="803" loading="lazy"><figcaption>Both units powered on and ready, with green status LEDs lit. The push-to-talk button sits on the front face.</figcaption></figure>
+</div>
+
+<h3 style="margin:32px 0 10px">Inside the units</h3>
+<figure><img class="wide" src="images/wt-components.jpg" alt="Top view of both units showing antenna transceiver module, volume potentiometer, LEDs and speaker on a perfboard" width="1100" height="370" loading="lazy"><figcaption>The top layer of each unit: the wireless transceiver module with its antenna connector, a volume potentiometer, green, red and yellow status LEDs and the speaker, mounted on perfboard.</figcaption></figure>
+<div style="height:20px"></div>
+<figure><img class="wide" src="images/wt-inside.jpg" alt="Inside one unit, showing the Arduino board above the battery holder within a hand-built enclosure" width="1100" height="774" loading="lazy"><figcaption>Inside the white unit: the Arduino Uno controller (with its USB and power jack) sits above the battery holder, with the perfboard layer on top, all held in place inside a hand-built enclosure.</figcaption></figure>
+
+<h3 style="margin:32px 0 4px">How it works</h3>
+<ul>
+  <li><strong>Talk:</strong> holding the push-to-talk button captures the speaker’s voice, and the Arduino passes it to the transceiver, which sends it over the air through the antenna.</li>
+  <li><strong>Listen:</strong> when the button is released, the unit listens. The other unit’s transceiver receives the signal, and the Arduino plays the voice through the speaker.</li>
+  <li><strong>Control:</strong> the knob sets the speaker volume, and the LEDs show power and status.</li>
+</ul>
+
+<h3 style="margin:32px 0 4px">What I did</h3>
+<ul>
+  <li>Designed the circuit for each unit, connecting the controller, transceiver, audio parts, button and indicators.</li>
+  <li>Assembled the electronics on perfboard and wired them to the Arduino and battery.</li>
+  <li>Built compact enclosures so each unit could be held and used like a real walkie-talkie.</li>
+  <li>Tested communication between the two units, assessing signal clarity and range through frequency analysis.</li>
+  <li>Fixed weak or noisy links through iterative troubleshooting until voice came through clearly.</li>
+</ul>
+<h3 style="margin:32px 0 10px">Live demonstration</h3>
+<figure class="vid"><video controls playsinline preload="metadata" poster="images/wt-demo-poster.jpg" width="540" height="960"><source src="images/wt-demo.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>Demonstrating the walkie-talkies in class, passing voice from one unit to the other (16 seconds, with sound).</figcaption></figure>
+
+<h3 style="margin:28px 0 4px">What I learned</h3>
+<p class="mute">Building two complete, working radios showed me how communication theory, embedded programming and careful hardware assembly all have to come together, and how much testing and troubleshooting a real wireless link needs.</p>
+<h3 style="margin:28px 0 10px">Tools and components</h3>
+<div class="tags"><span>Arduino Uno</span><span>Wireless transceiver modules</span><span>External antennas</span><span>Speaker and volume control</span><span>Perfboard assembly and soldering</span><span>Frequency analysis</span></div>
+<p style="margin-top:36px"><a class="btn" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>

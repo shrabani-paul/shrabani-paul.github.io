@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vending machine logic – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering student portfolio about a tea and coffee vending machine built from combinational logic gates. Readers see the inputs and outputs, truth table, Boolean expressions, the gate-level circuit and its simulated waveform. Formal white page with deep blue and copper accents.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">Digital logic design project</p>
+  <h1>Tea and coffee vending machine using logic circuits</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:960px;margin-left:max(0px,calc((100% - 1120px)/2))">
+
+<div class="meta"><span>Team: Misson Das, Sunjida Haque and Shrabani Paul</span><span class="when">July 2024</span></div>
+<h2 style="font-size:24px;margin:18px 0 8px">Overview</h2>
+<p class="mute">Vending machines are a familiar example of digital logic at work. Our goal was to show how a real machine can be controlled with a few basic gates: the customer inserts a coin and presses Tea or Coffee, and the circuit decides what to dispense. If both buttons are pressed at once, the machine serves nothing and raises a "wrong press" signal.</p>
+<div class="grid2" style="margin-top:18px">
+  <article class="card"><h3>Inputs</h3><ul style="margin:0"><li>Tea button (T)</li><li>Coin (C)</li><li>Coffee button (Cf)</li></ul></article>
+  <article class="card"><h3>Outputs</h3><ul style="margin:0"><li>Get Tea</li><li>Get Coffee</li><li>Wrong Press (error)</li></ul></article>
+</div>
+
+<h3 style="margin:32px 0 10px">Truth table</h3>
+<div class="scroll"><table class="res tt"><thead><tr><th>Tea</th><th>Coin</th><th>Coffee</th><th>Get Tea</th><th>Get Coffee</th><th>Wrong Press</th><th>Result</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>No output</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>No output</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>No output</td></tr><tr class="best"><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>Coffee served</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>No output</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>No output</td></tr><tr class="best"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>Tea served</td></tr><tr class="best"><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>Wrong press</td></tr></tbody></table></div>
+<p class="mute" style="font-size:14.5px;margin-top:10px">Nothing is dispensed without a coin, and pressing both buttons is treated as an error.</p>
+
+<h3 style="margin:32px 0 4px">Boolean design</h3>
+<div class="grid2" style="margin-top:12px">
+  <article class="card"><h3>Wrong Press</h3><p class="mute" style="margin:0"><code>W = C · (T · Cf)</code><br>Two AND gates detect a coin with both buttons pressed.</p></article>
+  <article class="card"><h3>Get Tea and Get Coffee</h3><p class="mute" style="margin:0"><code>Get Tea = (T · C) ⊕ W</code><br><code>Get Coffee = (C · Cf) ⊕ W</code><br>An XOR with W cancels the order when both buttons are pressed, so Get Tea = T·C·Cf′ and Get Coffee = T′·C·Cf.</p></article>
+</div>
+<p class="mute" style="margin-top:14px">The whole machine uses just two gate types: four 2-input AND gates (Q = AB) and two XOR gates (Q = A′B + AB′).</p>
+
+<figure style="margin-top:24px"><img class="wide" src="images/vending-circuit.png" alt="Gate-level circuit of the vending machine with four AND gates and two XOR gates" width="1400" height="520" loading="lazy"><figcaption>Gate-level circuit drawn in the Quartus Block Editor: Tea, Coin and Coffee inputs at left, four AND gates, two XOR gates, and the Get Tea, Get Coffee and Wrong Press outputs at right.</figcaption></figure>
+<figure style="margin-top:20px"><div class="scroll"><img src="images/vending-waveform.png" alt="Simulation waveform stepping through all eight input combinations" width="1600" height="216" loading="lazy" style="display:block;min-width:900px;width:100%;height:auto"></div><figcaption>Simulated waveform stepping through all eight input combinations (000 to 111). Get Coffee goes high at 011, Get Tea at 110 and Wrong Press at 111, matching the truth table.</figcaption></figure>
+
+<h3 style="margin:32px 0 4px">What I did</h3>
+<ul>
+  <li>Defined the machine’s inputs and outputs and wrote the full truth table.</li>
+  <li>Derived Boolean expressions and found a compact design with AND and XOR gates, including error detection for invalid simultaneous inputs.</li>
+  <li>Built the circuit in the Quartus Block Editor and verified it with a vector waveform simulation covering every input combination.</li>
+</ul>
+<h3 style="margin:28px 0 4px">Conclusion</h3>
+<p class="mute">A vending machine is efficient and reliable when its logic is defined accurately. This project showed how even a small set of logic gates can solve a practical, everyday control problem.</p>
+<h3 style="margin:28px 0 10px">Tools</h3>
+<div class="tags"><span>Quartus (Block Editor)</span><span>Vector waveform simulation</span><span>Boolean algebra</span><span>Combinational logic design</span></div>
+<p style="margin-top:36px"><a class="btn" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>

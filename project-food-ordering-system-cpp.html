@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food ordering system – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering student portfolio about a console food ordering system for a supermarket written in C++. Readers see the menus, features, how products are stored, how receipts and discounts are calculated, and a code excerpt. Formal white page with deep blue and copper accents.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">Software project · C++</p>
+  <h1>Food ordering system for a supermarket</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:1000px;margin-left:max(0px,calc((100% - 1120px)/2))">
+
+<div class="meta"><span>Programming course project</span><span class="when">August 2023</span></div>
+<h2 style="font-size:24px;margin:18px 0 8px">Overview</h2>
+<p class="mute">I wrote a console application in C++ that runs the ordering side of a small supermarket. An administrator manages the product list, and a buyer browses products, places an order and gets an itemized receipt with discounts applied. Everything is organized inside one class, and products are saved to a file so they persist between runs.</p>
+<div class="pstats"><div><b>2 roles</b><span>administrator and buyer</span></div><div><b>8 methods</b><span>in one <code>shopping</code> class</span></div><div><b>~390 lines</b><span>of C++</span></div></div>
+
+<div class="grid2" style="margin-top:26px;align-items:start">
+  <figure style="margin:0"><pre class="code term"><code>                ____________________________________
+
+                       Supermarket Main Menu
+                ____________________________________
+
+                |    1) Adminstrator    |
+                |                       |
+                |    2) Buyer           |
+                |                       |
+                |    3) Exit            |
+
+         Please select one option!</code></pre><figcaption>The main menu as it appears in the console, taken from the program’s own output text.</figcaption></figure>
+  <div>
+    <h3 style="margin:0 0 4px">Features</h3>
+    <ul>
+      <li><strong>Admin login</strong> to protect product management.</li>
+      <li><strong>Add, modify and delete</strong> products, each with a code, name, price and discount.</li>
+      <li><strong>Duplicate checks</strong> for product codes when adding stock and when ordering.</li>
+      <li><strong>Product listing</strong> for buyers before they order.</li>
+      <li><strong>Multi-item orders</strong> with quantities, and an itemized <strong>receipt</strong> showing amount, discounted amount and total.</li>
+      <li><strong>Persistent storage</strong> in a text file using C++ file streams.</li>
+    </ul>
+  </div>
+</div>
+
+<h3 style="margin:32px 0 12px">Program structure</h3>
+<div class="scroll"><table class="res st"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code>menu()</code></td><td>Main menu: log in as administrator, continue as a buyer, or exit.</td></tr><tr><td><code>adminstrator()</code></td><td>Admin menu: add, modify or delete products, or go back.</td></tr><tr><td><code>buyer()</code></td><td>Buyer menu: buy products or go back.</td></tr><tr><td><code>add()</code></td><td>Adds a product (code, name, price, discount) to the file, rejecting duplicate codes.</td></tr><tr><td><code>edit()</code></td><td>Finds a product by code and updates its details in the file.</td></tr><tr><td><code>rem()</code></td><td>Deletes a product by code and rewrites the file.</td></tr><tr><td><code>list()</code></td><td>Shows every product currently in stock.</td></tr><tr><td><code>receipt()</code></td><td>Takes product codes and quantities, applies discounts and prints an itemized bill.</td></tr></tbody></table></div>
+
+<h3 style="margin:32px 0 10px">Data and billing</h3>
+<div class="grid2" style="align-items:start">
+  <figure style="margin:0"><pre class="code"><code>1 pant 200 10
+2 bag  300 20
+3 book 150 30
+4 shoe 500 0
+5 cap   80 10</code></pre><figcaption>Sample <code>database.txt</code>: each line holds product code, name, price and discount (%).</figcaption></figure>
+  <figure style="margin:0"><pre class="code"><code>// For every item ordered, look up its price and discount in the file
+amount = price * arrq[i];                     // price x quantity
+dis    = amount - (amount * dis / 100);       // apply the product&#x27;s discount
+total  = total + dis;                         // running bill total</code></pre><figcaption>Core of the receipt calculation. For example, 2 bags at 300 with a 20% discount come to 480.</figcaption></figure>
+</div>
+
+<h3 style="margin:32px 0 4px">Reflections and next steps</h3>
+<ul>
+  <li><strong>Structure:</strong> the class-based design works, but splitting it into smaller modules would improve readability and maintenance.</li>
+  <li><strong>Control flow:</strong> menus loop with <code>goto</code>; structured loops would be cleaner.</li>
+  <li><strong>Data:</strong> a structured format such as CSV or JSON would be more robust than plain text.</li>
+  <li><strong>Security:</strong> the admin login is hard-coded in plain text, which is fine for a course project but would need proper authentication in a real system.</li>
+  <li><strong>Error handling:</strong> invalid menu choices are handled, but other unexpected input could still crash the program.</li>
+</ul>
+<h3 style="margin:28px 0 10px">Tools and concepts</h3>
+<div class="tags"><span>C++</span><span>Classes and objects</span><span>File I/O (fstream)</span><span>Arrays</span><span>Menu-driven console UI</span></div>
+<h3 style="margin:32px 0 10px">Full source code</h3><details class="src"><summary>View the full C++ program <span>Food-Ordering-system.cpp · 386 lines</span></summary><pre class="code"><code>/*
+#include&lt;iostream&gt;
+#include&lt;fstream&gt;
+*/
+#include&lt;bits/stdc++.h&gt;
+using namespace std;
+
+class shopping
+{
+private:
+    int pcode;
+    float price;
+    float dis;
+    string pname;
+
+public:
+    void menu();
+    void adminstrator();
+    void buyer();
+    void add();
+    void edit();
+    void rem();
+    void list();
+    void receipt();
+};
+
+void shopping :: menu()
+{
+    m:
+    int choice;
+    string email;
+    string password;
+
+    cout&lt;&lt;&quot;\t\t\t\t____________________________________\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t                                    \n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t       Supermarket Main Menu        \n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t                                    \n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t____________________________________\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t                                    \n&quot;;
+
+    cout&lt;&lt;&quot;\t\t\t\t|    1) Adminstrator    |\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t|                       |\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t|    2) Buyer           |\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t|                       |\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t|    3) Exit            |\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t\t|                       |\n&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t Please select one option!&quot;;
+    cin&gt;&gt;choice;
+
+    switch(choice)
+    {
+    case 1:
+        cout&lt;&lt;&quot;\t\t\t Login \n&quot;;
+        cout&lt;&lt;&quot;\t\t\t Email \n&quot;;
+        cin&gt;&gt;email;
+        cout&lt;&lt;&quot;\t\t\t Password \n&quot;;
+        cin&gt;&gt;password;
+
+        if(email==&quot;admin&quot; &amp;&amp; password==&quot;admin&quot;)
+            adminstrator();
+        else
+            cout&lt;&lt;&quot;Invalid email or password&quot;;
+        break;
+    case 2:
+            buyer();
+    case 3:
+            exit(0);
+    default:
+            cout&lt;&lt;&quot;Please select from the given options!&quot;;
+    }
+    goto m;
+}
+
+void shopping :: adminstrator()
+{
+    m:
+    int choice;
+    cout&lt;&lt;&quot;\n\n\n\t\t\t Adminstrator Menu&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|_____1) Add product_______|&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|                          |&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|_____2) Modify product____|&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|                          |&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|_____3) Delete product____|&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|                          |&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|_____4) Back to Main Menu_|&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t|                          |&quot;;
+
+    cout&lt;&lt;&quot;\n\n\t Enter your choice &quot;;
+    cin&gt;&gt;choice;
+
+    switch(choice)
+    {
+    case 1:
+        add();
+        break;
+    case 2:
+        edit();
+        break;
+    case 3:
+        rem();
+        break;
+    case 4:
+        menu();
+        break;
+    default:
+        cout&lt;&lt;&quot;Invalid choice&quot;;
+    }
+    goto m;
+}
+
+
+void shopping :: buyer()
+{
+    m:
+    int choice;
+    cout&lt;&lt;&quot;\t\t\t  Buyer \n&quot;;
+    cout&lt;&lt;&quot;\t\t\t____________\n\n&quot;;
+    cout&lt;&lt;&quot;\t\t\t  1) Buy Product \n&quot;;
+    cout&lt;&lt;&quot;\t\t\t  2) Go Back \n&quot;;
+
+    cin&gt;&gt;choice;
+
+    switch(choice)
+    {
+    case 1:
+        receipt();
+        break;
+    case 2:
+        menu();
+        break;
+    default:
+        cout&lt;&lt;&quot;Invalid choice&quot;;
+    }
+    goto m;
+}
+
+void shopping :: add()
+{
+    m:
+    fstream data;
+    int c;
+    int token=0;
+    float p;
+    float d;
+    string n;
+
+    cout&lt;&lt;&quot;\n\n\t\t\t Add new product&quot;;
+    cout&lt;&lt;&quot;\n\n\t Product code of the product: &quot;;
+    cin&gt;&gt;pcode;
+    cout&lt;&lt;&quot;\n\n\t Name of the product: &quot;;
+    cin&gt;&gt;pname;
+    cout&lt;&lt;&quot;\n\n\t Price of the product: &quot;;
+    cin&gt;&gt;price;
+    cout&lt;&lt;&quot;\n\n\t Discount on the product: &quot;;
+    cin&gt;&gt;dis;
+
+    data.open(&quot;database.txt&quot;, ios::in);
+
+    if(!data)
+    {
+        data.open(&quot;database.txt&quot;, ios::app|ios::out);
+        data&lt;&lt;&quot; &quot;&lt;&lt;pcode&lt;&lt;&quot; &quot;&lt;&lt;pname&lt;&lt;&quot; &quot;&lt;&lt;price&lt;&lt;&quot; &quot;&lt;&lt;dis&lt;&lt;&quot;\n&quot;;
+        data.close();
+    }
+    else
+    {
+        data&gt;&gt;c&gt;&gt;n&gt;&gt;p&gt;&gt;d;
+
+        while(!data.eof())
+        {
+            if(c == pcode)
+            {
+                token++;
+            }
+            data&gt;&gt;c&gt;&gt;n&gt;&gt;p&gt;&gt;d;
+        }
+        data.close();
+    }
+
+    if(token==1)
+        goto m;
+    else
+    {
+        data.open(&quot;database.txt&quot;, ios::app|ios::out);
+        data&lt;&lt;&quot; &quot;&lt;&lt;pcode&lt;&lt;&quot; &quot;&lt;&lt;pname&lt;&lt;&quot; &quot;&lt;&lt;price&lt;&lt;&quot; &quot;&lt;&lt;dis&lt;&lt;&quot;\n&quot;;
+        data.close();
+    }
+    cout&lt;&lt;&quot;\n\n\t\t Record inserted !&quot;;
+}
+
+void shopping :: edit()
+{
+    fstream data, data1;
+    int pkey;
+    int token=0;
+    int c;
+    float p;
+    float d;
+    string n;
+
+    cout&lt;&lt;&quot;\n\t\t\t Modify the record&quot;;
+    cout&lt;&lt;&quot;\n\t\t\t Product Code : &quot;;
+    cin&gt;&gt;pkey;
+
+    data.open(&quot;database.txt&quot;, ios::in);
+    if(!data)
+    {
+        cout&lt;&lt;&quot;\n\nFile doesn&#x27;t exist! &quot;;
+    }
+    else
+    {
+        data1.open(&quot;database1.txt&quot;, ios::app|ios::out);
+        data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+        while(!data.eof())
+        {
+            if(pkey == pcode)
+            {
+                cout&lt;&lt;&quot;\n\t\t New product code :&quot;;
+                cin&gt;&gt;c;
+                cout&lt;&lt;&quot;\n\t\t Name of the product :&quot;;
+                cin&gt;&gt;n;
+                cout&lt;&lt;&quot;\n\t\t Price :&quot;;
+                cin&gt;&gt;p;
+                cout&lt;&lt;&quot;\n\t\t Discount :&quot;;
+                cin&gt;&gt;d;
+                data1&lt;&lt;&quot; &quot;&lt;&lt;c&lt;&lt;&quot; &quot;&lt;&lt;n&lt;&lt;&quot; &quot;&lt;&lt;p&lt;&lt;&quot; &quot;&lt;&lt;d&lt;&lt;&quot;\n&quot;;
+                cout&lt;&lt;&quot;\n\n\t\t Record Edited !&quot;;
+                token++;
+            }
+            else
+            {
+                data1&lt;&lt;&quot; &quot;&lt;&lt;pcode&lt;&lt;&quot; &quot;&lt;&lt;pname&lt;&lt;&quot; &quot;&lt;&lt;price&lt;&lt;&quot; &quot;&lt;&lt;dis&lt;&lt;&quot;\n&quot;;
+            }
+            data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+        }
+        data.close();
+        data1.close();
+
+        remove(&quot;database.txt&quot;);
+        rename(&quot;database1.txt&quot;, &quot;database.txt&quot;);
+
+        if(token==0)
+        {
+            cout&lt;&lt;&quot;\n\n Record not found !&quot;;
+        }
+    }
+}
+
+void shopping :: rem()
+{
+    fstream data, data1;
+    int pkey;
+    int token=0;
+    cout&lt;&lt;&quot;\n\n\t Delete Product&quot;;
+    cout&lt;&lt;&quot;\n\n\t Product code :&quot;;
+    cin&gt;&gt;pkey;
+    data.open(&quot;database.txt&quot;, ios::in);
+    if(!data)
+    {
+        cout&lt;&lt;&quot;File does not exist !&quot;;
+    }
+    else
+    {
+        data1.open(&quot;database1.txt&quot;, ios::app|ios::out);
+        data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+        while(!data.eof())
+        {
+            if(pcode==pkey)
+            {
+                cout&lt;&lt;&quot;\n\n\t Product deleted successfully !&quot;;
+                token++;
+            }
+            else
+            {
+                data1&lt;&lt;&quot; &quot;&lt;&lt;pcode&lt;&lt;&quot; &quot;&lt;&lt;pname&lt;&lt;&quot; &quot;&lt;&lt;price&lt;&lt;&quot; &quot;&lt;&lt;dis&lt;&lt;&quot;\n&quot;;
+            }
+            data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+        }
+        data.close();
+        data1.close();
+        remove(&quot;database.txt&quot;);
+        rename(&quot;database1.txt&quot;, &quot;database.txt&quot;);
+
+        if(token==0)
+        {
+            cout&lt;&lt;&quot;\n\n Record not found !&quot;;
+        }
+    }
+}
+
+void shopping :: list()
+{
+    fstream data;
+    data.open(&quot;database.txt&quot;, ios::in);
+    cout&lt;&lt;&quot;\n\n|_________________________________________\n&quot;;
+    cout&lt;&lt;&quot;ProNo\t\tName\t\tPrice\n&quot;;
+    cout&lt;&lt;&quot;\n\n|_________________________________________\n&quot;;
+    data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+    while(!data.eof())
+    {
+        cout&lt;&lt;pcode&lt;&lt;&quot;\t\t&quot;&lt;&lt;pname&lt;&lt;&quot;\t\t&quot;&lt;&lt;price&lt;&lt;&quot;\n&quot;;
+        data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+    }
+    data.close();
+
+}
+
+void shopping :: receipt()
+{
+    m:
+    fstream data;
+
+    int arrc[100];
+    int arrq[100];
+    char choice;
+    int c=0;
+    float amount;
+    float dis=0;
+    float total=0;
+
+    cout&lt;&lt;&quot;\n\n\t\t\t\t RECEIPT &quot;;
+    data.open(&quot;database.txt&quot;, ios::in);
+    if(!data)
+    {
+        cout&lt;&lt;&quot;\n\n Empty database !&quot;;
+    }
+    else
+    {
+        data.close();
+
+        list();
+        cout&lt;&lt;&quot;\n________________________________\n&quot;;
+        cout&lt;&lt;&quot;\n|                               \n&quot;;
+        cout&lt;&lt;&quot;\n      Please place the order    \n&quot;;
+        cout&lt;&lt;&quot;\n|                               \n&quot;;
+        cout&lt;&lt;&quot;\n________________________________\n&quot;;
+        do
+        {
+            cout&lt;&lt;&quot;\n\nEnter Product Code :&quot;;
+            cin&gt;&gt;arrc[c];
+            cout&lt;&lt;&quot;\n\nEnter Product Quantity :&quot;;
+            cin&gt;&gt;arrq[c];
+            for(int i=0; i&lt;c; i++)
+            {
+                if(arrc[c]==arrc[i])
+                {
+                    cout&lt;&lt;&quot;\n\n Duplicate product code. Please try again !&quot;;
+                    goto m;
+                }
+            }
+            c++;
+            cout&lt;&lt;&quot;\n\n Do you want to buy another product?(Y/N)&quot;;
+            cin&gt;&gt;choice;
+        }
+        while(choice==&#x27;Y&#x27;);
+
+        cout&lt;&lt;&quot;\n\n\t\t\t______________________RECEIPT____________________\n&quot;;
+        cout&lt;&lt;&quot;\nProduct No\t Product Name\t Product Quantity\tPrice\tAmount\tAmount with Discount&quot;;
+
+        for(int i=0; i&lt;c; i++)
+        {
+            data.open(&quot;database.txt&quot;, ios::in);
+            data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+            while(!data.eof())
+            {
+                if(pcode==arrc[i])
+                {
+                    amount = price*arrq[i];
+                    dis=amount - (amount * dis/100);
+                    total = total + dis;
+                    cout&lt;&lt;&quot;\n&quot;&lt;&lt;pcode&lt;&lt;&quot;\t\t&quot;&lt;&lt;pname&lt;&lt;&quot;\t\t&quot;&lt;&lt;arrq[i]&lt;&lt;&quot;\t\t&quot;&lt;&lt;price&lt;&lt;&quot;\t\t&quot;&lt;&lt;amount&lt;&lt;dis;
+                }
+                data&gt;&gt;pcode&gt;&gt;pname&gt;&gt;price&gt;&gt;dis;
+            }
+        }
+        data.close();
+    }
+    cout&lt;&lt;&quot;\n\n_____________________________________________________&quot;;
+    cout&lt;&lt;&quot;\n Total Amount: &quot;&lt;&lt;total;
+}
+
+int main()
+{
+    shopping s;
+    s.menu();
+}</code></pre></details><!--/src-->
+<p style="margin-top:36px"><a class="btn" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>

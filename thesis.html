@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thesis – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A detail page of an academic portfolio describing an undergraduate thesis on detecting schizophrenia from EEG signals with wavelet scalograms and transfer learning. Readers see the method, example scalogram images, a feature cluster plot and a results table. Formal white page with deep blue and copper accents.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">Undergraduate thesis · B.Sc. in EEE, Ahsanullah University of Science and Technology</p>
+  <h1>Transfer learning-based schizophrenia detection scheme: EEG scalogram classification using pretrained deep CNNs</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap">
+<div class="thesis">
+    <div>
+      <h2 style="font-size:24px;margin-bottom:6px">Overview</h2>
+      <div class="meta"><span>Supervisor: Dr. Monjur Morshed, Professor, Dept. of EEE, AUST</span><span>With Rafid Iqbal and Sujana Alam Sanju</span><span class="when">Spring 2025</span></div>
+      <p class="mute">Schizophrenia is diagnosed mainly through clinical interviews, which are subjective and slow. EEG is non-invasive, low-cost and widely available, so we built an automated screening system that classifies subjects directly from resting-state EEG, without hand-crafted features.</p>
+      <p class="mute">We removed noise-dominated bands, selected relevant channels and split recordings into overlapping Hanning-windowed segments. Each segment became a time-frequency scalogram image through the Morlet Continuous Wavelet Transform. We then fine-tuned pretrained CNNs (DenseNet201, ResNet50 and InceptionResNetV2) on these images in MATLAB, and also compared a Binary Particle Swarm Optimization (BPSO) feature selection with kNN pipeline.</p>
+      <div class="flow" aria-label="Method"><span>Raw EEG</span><i>→</i><span>Filtering and segmentation</span><i>→</i><span>Morlet CWT scalograms</span><i>→</i><span>Transfer learning</span><i>→</i><span>Healthy vs. schizophrenia</span></div>
+    </div>
+    <div class="result"><b>96.84%</b>accuracy with DenseNet201 on Dataset 2, and 95.07% with InceptionResNetV2 on Dataset 1, above prior EEG methods that plateau near 90%.</div>
+  </div>
+
+  <div class="figs">
+    <figure>
+      <div class="scal">
+        <div><img src="images/scalogram-healthy-ds1.png" alt="Scalogram of a healthy subject, Dataset 1" loading="lazy" width="224" height="224"><span>Healthy · DS1</span></div>
+        <div><img src="images/scalogram-sz-ds1.png" alt="Scalogram of a schizophrenia subject, Dataset 1" loading="lazy" width="224" height="224"><span>Schizophrenia · DS1</span></div>
+        <div><img src="images/scalogram-healthy-ds2.png" alt="Scalogram of a healthy subject, Dataset 2" loading="lazy" width="224" height="224"><span>Healthy · DS2</span></div>
+        <div><img src="images/scalogram-sz-ds2.png" alt="Scalogram of a schizophrenia subject, Dataset 2" loading="lazy" width="224" height="224"><span>Schizophrenia · DS2</span></div>
+      </div>
+      <figcaption>EEG segments converted into Morlet CWT scalograms, the images the networks learn from. 25,536 images from Dataset 1 and 2,536 from Dataset 2.</figcaption>
+    </figure>
+    <figure>
+      <img class="wide" src="images/tsne.png" alt="t-SNE plot showing normal and schizophrenic samples forming two clearly separated clusters" loading="lazy" width="1739" height="899">
+      <figcaption>t-SNE view of ResNet50 learned features: normal (blue) and schizophrenic (red) samples form two well-separated clusters.</figcaption>
+    </figure>
+  </div>
+
+  <div class="scroll" style="margin-top:28px">
+  <table class="res">
+    <thead><tr><th>Model (dataset)</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>Specificity</th><th>F1-score</th></tr></thead>
+    <tbody>
+      <tr class="best"><td>DenseNet201 (DS2)</td><td>96.84%</td><td>97.20%</td><td>96.43%</td><td>97.24%</td><td>96.81%</td></tr>
+      <tr><td>InceptionResNetV2 (DS1)</td><td>95.07%</td><td>93.95%</td><td>97.04%</td><td>92.79%</td><td>95.47%</td></tr>
+      <tr><td>ResNet50 (DS2)</td><td>93.87%</td><td>96.23%</td><td>91.27%</td><td>96.46%</td><td>93.69%</td></tr>
+      <tr><td>DenseNet201 (DS1)</td><td>89.11%</td><td>89.32%</td><td>90.50%</td><td>87.52%</td><td>89.91%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="mute" style="font-size:14.5px;margin-top:10px">Datasets: DS1, Gorbachevskaya and Borisov (adolescents, 16 channels, 128 Hz, 39 healthy and 45 schizophrenia); DS2, Olejarczyk and Jernajczyk 2017 (adults, 19 channels, 250 Hz, 14 and 14).</p>
+
+  
+  <p style="margin-top:32px"><a class="btn" href="index.html">← Back to portfolio</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+
+</body>
+</html>

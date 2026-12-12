@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise Nirvana – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering student portfolio about the noise nirvana. Readers see an overview, the work done, the tools used and links to more material. Formal white page with deep blue and copper accents.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">Signal processing project · EEE 3110 Numerical Technique Lab · September 2024</p>
+  <h1>Noise Nirvana: noise cancellation app in MATLAB</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:860px;margin-left:max(0px,calc((100% - 1120px)/2))">
+<h2 style="font-size:24px;margin-bottom:10px">Overview</h2><p class="mute">Noise Nirvana is a desktop app we built in MATLAB App Designer to clean up a recording that mixes rain and birdsong with the hum of a machine. The goal was to remove the unwanted machine sound and keep the natural sounds, then plot and play the result.</p>
+<div class="meta">Team project with MD. Naimul Haque, Arafat Hossain Rupok and Arpita Saha</div>
+<div class="pstats"><div><b>1–5500 Hz</b><span>machine noise band removed</span></div><div><b>2nd order</b><span>Butterworth band-stop filter</span></div></div>
+<h3 style="margin:26px 0 4px">Design flow</h3><div class="flow"><span>Load MP3 (audioread)</span><i>→</i><span>Plot waveform</span><i>→</i><span>Band-stop filter 1–5500 Hz</span><i>→</i><span>Plot processed audio</span><i>→</i><span>Play (sound)</span></div>
+<figure style="margin-top:26px"><img class="wide" src="images/noise-nirvana-app.png" alt="The Noise Nirvana app: load an audio file, remove the noise and play it, or stop playback. The plot shows the waveform." width="900" height="455" loading="lazy"><figcaption>The Noise Nirvana app: load an audio file, remove the noise and play it, or stop playback. The plot shows the waveform.</figcaption></figure>
+<h3 style="margin:26px 0 4px">What I did</h3><ul><li>Designed the app interface in MATLAB App Designer with Load Audio, Remove Noise and Play, and Stop buttons, and a plot area for the waveform.</li><li>Loaded MP3 files with uigetfile and audioread, keeping the samples and sampling frequency as private app properties.</li><li>Researched the machine noise and found that it sits mainly between 1 Hz and 5500 Hz.</li><li>Designed a 2nd-order Butterworth band-stop filter for that band with butter() and applied it with filter(), leaving the rain and birdsong.</li><li>Plotted the processed signal against time in seconds and played it back with sound(); the Stop button ends playback.</li></ul>
+<h3 style="margin:26px 0 10px">Core of the filter code</h3><pre class="code"><code>% Create a band-stop filter (lowFreq = 1 Hz, highFreq = 5500 Hz)
+[b, a] = butter(2, [lowFreq highFreq]/(app.Fs/2), &#x27;stop&#x27;);
+app.AudioData = filter(b, a, app.AudioData);
+
+% Plot the processed (filtered) audio signal
+time = (0:length(app.AudioData)-1)/app.Fs;
+plot(app.UIAxes, time, app.AudioData);
+xlabel(app.UIAxes, &#x27;Time (seconds)&#x27;); ylabel(app.UIAxes, &#x27;Amplitude&#x27;);
+title(app.UIAxes, &#x27;Processed Audio&#x27;);
+
+% Play processed audio
+sound(app.AudioData, app.Fs);</code></pre>
+<h3 style="margin:26px 0 4px">Limitations and findings</h3><ul><li>The app removes the machine noise successfully, but it could not separate the three sounds (machine, rain, birds) and plot each one's frequency content individually.</li><li>Separating them would need Fourier analysis, which we tried but did not complete. This is the natural next step for the project.</li></ul>
+<h3 style="margin:26px 0 10px">Tools</h3><div class="tags"><span>MATLAB</span><span>App Designer</span><span>Butterworth IIR filter design</span><span>audioread / sound</span></div>
+  <p style="margin-top:36px"><a class="btn" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>

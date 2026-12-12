@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washing machine FSM – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering student portfolio about a washing machine controller designed as a finite state machine in Verilog and taken through a full ASIC flow with Cadence Genus and Innovus. Readers see the state diagram, simulation waveform, synthesized schematic, final layout and results. Formal white page with deep blue and copper accents.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">Digital IC design project · RTL to GDS-style ASIC flow</p>
+  <h1>Automatic washing machine controller using a finite state machine</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:1000px;margin-left:max(0px,calc((100% - 1120px)/2))">
+
+<div class="meta"><span>Group project, five members</span><span>B.Sc. EEE, AUST</span><span class="when">2026</span></div>
+<h2 style="font-size:24px;margin:18px 0 8px">Overview</h2>
+<p class="mute">We modelled the control logic of an automatic washing machine as a seven-state Mealy finite state machine and took it through the same flow used to make real chips: RTL design in Verilog, functional verification in ModelSim, logic synthesis in Cadence Genus on the gpdk45 45 nm library, and physical implementation in Cadence Innovus, ending with a clean, verified layout.</p>
+<div class="pstats"><div><b>7 states</b><span>4 wash modes</span></div><div><b>200 MHz</b><span>target clock</span></div><div><b>33 cells</b><span>after synthesis</span></div><div><b>37.5 µW</b><span>total power</span></div><div><b>0</b><span>DRC and LVS violations</span></div></div>
+
+<h3 style="margin:32px 0 12px">States, inputs and outputs</h3>
+<div class="scroll"><table class="res st"><thead><tr><th>State</th><th>Name</th><th>What happens</th></tr></thead><tbody><tr><td>S0</td><td>Idle</td><td>Waits for the start button; all outputs off.</td></tr><tr><td>S1</td><td>Mode select</td><td>Reads the 2-bit mode and opens the water valve.</td></tr><tr><td>S2</td><td>Quick wash</td><td>Short cycle for lightly soiled clothes, then drain.</td></tr><tr><td>S3</td><td>Normal wash</td><td>Standard fill, wash and drain sequence.</td></tr><tr><td>S4</td><td>Heavy wash</td><td>One full wash, then a second cycle through Normal wash.</td></tr><tr><td>S5</td><td>Delicate wash</td><td>Gentle cycle for delicate fabrics, then drain.</td></tr><tr><td>S6</td><td>Drain</td><td>Drains and spins, then returns to Idle.</td></tr></tbody></table></div>
+<div class="grid2" style="margin-top:16px">
+  <article class="card"><h3>Inputs</h3><p class="mute" style="margin:0">Reset (active-low, asynchronous), Select (start), Level (water level sensor), Timer, Mode[1:0]: 00 Quick, 01 Normal, 10 Heavy, 11 Delicate.</p></article>
+  <article class="card"><h3>Outputs</h3><p class="mute" style="margin:0">Valve (water inlet), Motor (wash motor), Drain (drain pump). A global reset returns the machine to Idle from any state.</p></article>
+</div>
+<figure style="margin-top:20px"><img class="wide" src="images/fsm-state-diagram.png" alt="State diagram with seven states from S0 Idle to S6 Drain" width="1220" height="475" loading="lazy"><figcaption>State diagram generated from the RTL, showing every transition between the seven states, including the reset path back to Idle.</figcaption></figure>
+
+<h3 style="margin:32px 0 4px">1. RTL design in Verilog</h3>
+<p class="mute">We used a clean coding style with separate blocks for the clocked state register, the next-state logic and the output logic, and named parameters for the 3-bit state encoding.</p>
+<pre class="code"><code>// State register: positive-edge clock, active-low asynchronous reset
+always @(posedge clk or negedge reset_n)
+  if (!reset_n) state &lt;= S0_IDLE;
+  else          state &lt;= next_state;
+
+// Next-state logic (excerpt)
+S1_MODESEL:
+  case (mode)
+    2&#x27;b00: next_state = S2_QUICK;
+    2&#x27;b01: next_state = S3_NORMAL;
+    2&#x27;b10: next_state = S4_HEAVY;
+    2&#x27;b11: next_state = S5_DELICATE;
+  endcase
+S4_HEAVY: if (timer) next_state = S3_NORMAL;   // second wash cycle
+
+// Mealy outputs: fill until the level sensor trips, then wash, then drain
+S3_NORMAL:
+  if (timer)       begin valve=0; motor=0; drain=1; end
+  else if (!level) begin valve=1; motor=0; drain=0; end
+  else             begin valve=0; motor=1; drain=0; end</code></pre>
+
+<h3 style="margin:32px 0 4px">2. Functional verification in ModelSim</h3>
+<p class="mute">A Verilog testbench with a 4 ns clock drove the controller through every mode in turn (Quick, Normal, Delicate and Heavy), including water filling, timer expiry, the Heavy-to-Normal double cycle and a reset in the middle of a cycle. The waveforms matched the state table in every case.</p>
+<figure style="margin-top:16px"><div class="scroll"><img src="images/fsm-waveform.png" alt="ModelSim waveform of clock, reset, select, level, timer, mode, valve, motor and drain" width="1600" height="135" loading="lazy" style="display:block;min-width:1000px;width:100%;height:auto;border-radius:4px"></div><figcaption>ModelSim waveform: as the mode steps through 00, 01, 11 and 10, valve, motor and drain switch on in the right order for filling, washing and draining.</figcaption></figure>
+
+<h3 style="margin:32px 0 4px">3. Synthesis in Cadence Genus</h3>
+<p class="mute">The RTL was mapped to gpdk45 standard cells under these SDC constraints, and all timing paths met the 200 MHz target with positive slack.</p>
+<div class="grid2" style="margin-top:12px;align-items:start"><div><div class="scroll"><table class="res kv"><thead><tr><th>Constraint</th><th>Value</th></tr></thead><tbody><tr><td>Clock frequency</td><td>200 MHz</td></tr><tr><td>Maximum transition</td><td>0.7 ns</td></tr><tr><td>Driving cell</td><td>BUFX4</td></tr><tr><td>Input delay</td><td>2 ns</td></tr><tr><td>Output delay</td><td>2.5 ns</td></tr><tr><td>Maximum fanout</td><td>9</td></tr><tr><td>Technology library</td><td>gpdk45 (45 nm)</td></tr></tbody></table></div></div>
+<figure style="margin-top:0"><img class="wide" src="images/fsm-genus-schematic.png" alt="Synthesized gate-level schematic in Cadence Genus" width="1265" height="520" loading="lazy" style="margin-top:0"><figcaption>Synthesized gate-level schematic in Genus: logic gates and flip-flops implementing the FSM.</figcaption></figure></div>
+
+<h3 style="margin:32px 0 4px">4. Physical design in Cadence Innovus</h3>
+<div class="grid2" style="margin-top:12px;align-items:start">
+<div><ul style="margin-top:0">
+  <li><strong>Floorplanning</strong> for about 60% core utilization.</li>
+  <li><strong>Power planning</strong> with VDD and VSS rings and stripes.</li>
+  <li><strong>Placement</strong> of standard cells to minimize wire length and congestion.</li>
+  <li><strong>Clock tree synthesis</strong> for low skew to every flip-flop.</li>
+  <li><strong>Global and detailed routing</strong>, then post-route timing checks.</li>
+  <li><strong>Filler cells and metal fill</strong> for well continuity and density.</li>
+  <li><strong>Physical verification:</strong> DRC, connectivity and antenna checks.</li>
+</ul></div>
+<figure style="margin-top:0"><img class="wide" src="images/fsm-innovus-layout.png" alt="Final routed layout of the washing machine controller in Cadence Innovus" width="489" height="421" loading="lazy"><figcaption>Final routed layout in Innovus, with VDD and VSS power rails and all metal layers connected.</figcaption></figure></div>
+<div class="card" style="margin-top:18px"><h3>Debugging the layout</h3><p class="mute" style="margin:0">The first verification run reported 7 violations. We traced them to missing global net connections for power and ground, defined and connected the VDD and VSS global nets, and the second run came back with 0 violations.</p></div>
+
+<h3 style="margin:32px 0 10px">Results</h3>
+<div class="scroll"><table class="res kv"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Total standard cells (post-synthesis)</td><td>33</td></tr><tr><td>Flip-flops</td><td>3</td></tr><tr><td>Combinational cells</td><td>30</td></tr><tr><td>Switching power</td><td>31.07 µW</td></tr><tr><td>Leakage power</td><td>4.66 nW</td></tr><tr><td>Total power</td><td>37.47 µW</td></tr><tr><td>Core utilization</td><td>60%</td></tr><tr><td>DRC violations</td><td>0</td></tr><tr><td>LVS violations</td><td>0</td></tr></tbody></table></div>
+<p class="mute" style="margin-top:12px">For a seven-state controller, the design is compact and power-efficient, and the clean DRC and LVS results mean the layout is ready for the final sign-off stages.</p>
+
+<h3 style="margin:28px 0 4px">Next steps</h3>
+<ul><li>Replace the external timer input with a parameterized on-chip counter.</li><li>Add a fault state to handle sensor failures.</li><li>Explore multi-Vt cells to cut leakage further.</li><li>Run post-layout simulation with back-annotated parasitics.</li></ul>
+
+<h3 style="margin:28px 0 10px">Tools</h3>
+<div class="tags"><span>Verilog HDL</span><span>ModelSim</span><span>Cadence Genus</span><span>Cadence Innovus</span><span>gpdk45 45 nm</span><span>SDC constraints</span><span>Quartus II (Cyclone IV compile check)</span></div>
+<h3 style="margin:32px 0 10px">Full source code</h3><details class="src"><summary>View the full Verilog RTL <span>washing_machine_fsm.v · 159 lines</span></summary><pre class="code"><code>module washing_machine_fsm (clk,reset_n,select,level,timer,mode,valve,motor,drain);
+
+     input clk, reset_n, select, level, timer;
+    input [1:0] mode;
+    output reg valve, motor, drain;
+     
+    // State encoding
+    localparam
+     S0_IDLE     = 0,
+     S1_MODESEL  = 1,
+     S2_QUICK    = 2,
+     S3_NORMAL   = 3,
+     S4_HEAVY    = 4,
+     S5_DELICATE = 5,
+     S6_DRAIN    = 6;
+
+    reg [2:0] state, next_state;
+
+    // -------------------------------------------------
+    // State register
+    // -------------------------------------------------
+    always @(posedge clk or negedge reset_n)
+     begin
+        if (!reset_n)
+            state &lt;= S0_IDLE;
+        else
+            state &lt;= next_state;
+    end
+
+    // ---------------------------
+    // Next-state logic
+    // ---------------------------
+    always @(*)
+     begin
+        next_state = state;
+
+        // Global rule: if reset_n is low -&gt; S0
+        if (!reset_n)
+          begin
+            next_state = S0_IDLE;
+        end
+          
+          else
+          begin
+            case (state)
+                
+                S0_IDLE:
+                     begin
+                    if (select) next_state = S1_MODESEL;
+                    else        next_state = S0_IDLE;
+                end
+
+                S1_MODESEL:
+                     begin
+                    case (mode)
+                        2&#x27;b00: next_state = S2_QUICK;
+                        2&#x27;b01: next_state = S3_NORMAL;
+                        2&#x27;b10: next_state = S4_HEAVY;
+                        2&#x27;b11: next_state = S5_DELICATE;
+                        default: next_state = S1_MODESEL;
+                    endcase
+                end
+
+                S2_QUICK:
+                     begin
+                    if (timer) next_state = S6_DRAIN;
+                    else       next_state = S2_QUICK;
+                end
+
+                S3_NORMAL:
+                     begin
+                    if (timer) next_state = S6_DRAIN;
+                    else       next_state = S3_NORMAL;
+                end
+
+                S4_HEAVY:
+                     begin
+                    if (timer) next_state = S3_NORMAL;
+                    else       next_state = S4_HEAVY;
+                end
+
+                S5_DELICATE:
+                     begin
+                    if (timer) next_state = S6_DRAIN;
+                    else       next_state = S5_DELICATE;
+                end
+
+                S6_DRAIN:
+                     begin
+                    if (timer) next_state = S0_IDLE;
+                    else       next_state = S6_DRAIN;
+                end
+
+                default: next_state = S0_IDLE;
+            endcase
+        end
+    end
+
+    // ---------------------------
+    // Output logic
+    // ---------------------------
+    always @(*)
+     begin
+        valve=0;
+        motor=0;
+        drain=0;
+
+        case (state)
+          
+            S0_IDLE:     begin valve=0; motor=0; drain=0; end
+            S1_MODESEL:  begin valve=1; motor=0; drain=0; end
+
+            S2_QUICK:
+                begin
+                if (timer)      begin valve=0; motor=0; drain=1; end
+                else if (!level)begin valve=1; motor=0; drain=0; end
+                else            begin valve=0; motor=1; drain=0; end
+            end
+
+            S3_NORMAL:
+                begin
+                if (timer)      begin valve=0; motor=0; drain=1; end
+                else if (!level)begin valve=1; motor=0; drain=0; end
+                else            begin valve=0; motor=1; drain=0; end
+            end
+
+            S4_HEAVY:
+                begin
+                if (timer)      begin valve=1; motor=0; drain=0; end
+                else if (!level)begin valve=1; motor=0; drain=0; end
+                else            begin valve=0; motor=1; drain=0; end
+            end
+
+            S5_DELICATE:
+                begin
+                if (timer)      begin valve=0; motor=0; drain=1; end
+                else if (!level)begin valve=1; motor=0; drain=0; end
+                else            begin valve=0; motor=1; drain=0; end
+            end
+
+            S6_DRAIN:
+                begin
+                if (timer) begin valve=0; motor=0; drain=0; end
+                else       begin valve=0; motor=0; drain=1; end
+            end
+
+            default: begin valve=0; motor=0; drain=0; end
+        endcase
+
+        // global output rule
+        if (!reset_n)
+          begin
+            valve=0;
+            motor=0;
+            drain=0;
+        end
+    end
+
+endmodule</code></pre></details><details class="src"><summary>View the full testbench <span>washing_machine_TB.v · 99 lines</span></summary><pre class="code"><code>`timescale 1ns/1ps
+
+module washing_machine_TB;
+
+reg clk,reset_n,select,level,timer;
+reg [1:0] mode;
+
+wire valve,motor,drain;
+
+// Instantiate DUT
+washing_machine_fsm dut(clk,reset_n,select,level,timer,mode,valve,motor,drain);
+
+// Clock generation (period = 4ns)
+initial
+    clk = 0;
+
+always
+    #2 clk = ~clk;
+
+
+// Stimulus
+initial
+begin
+    // Initial values
+    reset_n = 1;
+    select  = 0;
+    level   = 0;
+    timer   = 0;
+    mode    = 2&#x27;b00;
+     
+    // -------------------------
+    // QUICK MODE
+    // -------------------------
+    #5 select = 1;
+    #2 select = 0;
+
+    #18 level = 1;    // water full
+    #16 timer = 1;    // wash complete
+     #2 timer = 0;
+    #10 timer = 1;
+    #2 timer = 0; level = 0;    // drain complete
+
+    // -------------------------
+    // NORMAL MODE
+    // -------------------------
+    #5 mode = 2&#x27;b01;
+    #5 select = 1;
+    #2 select = 0;
+
+    #18 level = 1;    // water full
+    #16 timer = 1;    // wash complete
+     #2 timer = 0;
+    #10 timer = 1;
+    #2 timer = 0; level = 0;    // drain complete
+     
+     // -------------------------
+    // DELICATE MODE
+    // -------------------------
+    #5 mode = 2&#x27;b11;
+    #5 select = 1;
+    #2 select = 0;
+
+    #18 level = 1;    // water full
+    #16 timer = 1;    // wash complete
+     #2 timer = 0;
+    #10 timer = 1;
+    #2 timer = 0; level = 0;    // drain complete
+
+    // -------------------------
+    // HEAVY MODE
+    // -------------------------
+    #5 mode = 2&#x27;b10;
+    #5 select = 1;
+    #2 select = 0;
+
+    #18 level = 1;    // water full
+    #16 timer = 1; level = 0;    // wash complete
+     #2 timer = 0;
+     
+     #18 level = 1;    // water full
+    #16 timer = 1;    // wash complete
+     #2 timer = 0;
+    #10 timer = 1;
+    #2 timer = 0; level = 0;    // drain complete
+
+    // -------------------------
+    // Reset mid cycle
+    // -------------------------
+    #17 mode = 2&#x27;b00;
+    #5 select = 1;
+    #2 select = 0;
+
+    #18 level = 1;    // water full
+    #8 reset_n = 0;    // should go to S0 immediately
+
+    #10 $finish;
+end
+
+endmodule</code></pre></details><!--/src-->
+<p style="margin-top:26px"><a class="btn pri" href="https://drive.google.com/file/d/1iLfvEUYfXv0ymmdHL-rXTS49dT3ccHu6/view?usp=drive_link">View project files and report</a></p>
+<p style="margin-top:20px"><a class="btn" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>
