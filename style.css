@@ -190,3 +190,12 @@ details.src{border:1px solid var(--line);border-radius:8px;margin:10px 0;backgro
 /* projects: soft grey band */
 #projects{position:relative;overflow:hidden;background:light-dark(#f4f5f7,var(--bg))}
 #projects .wrap{position:relative}
+/* all boxes in the warm light tone */
+:root{--box:light-dark(#dbd0d0,#2b2424);--boxline:light-dark(rgb(60 40 40/.14),rgb(255 255 255/.1))}
+.feature,.sub,.panel,.pcard,.skills>div,.card,.interests{background:var(--box);border-color:var(--boxline)}
+.pcard:hover{border-color:var(--boxline)}
+.feature .tags span,.sub .tags span,.panel .tags span,.pcard .tags span,.skills .tags span,.card .tags span{background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.08))}
+.feature .flow span{background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.08));border-color:var(--boxline)}
+.list li,.panel .list li{border-color:var(--boxline)}
+.sk,.feature .meta,.pcard p,.sub .meta{color:inherit}
+.pcard p,.feature .mute,.sub .mute,.panel .mute{color:light-dark(#4a4040,#c9bcbc)}
