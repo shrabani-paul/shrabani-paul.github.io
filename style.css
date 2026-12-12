@@ -189,5 +189,5 @@ details.src{border:1px solid var(--line);border-radius:8px;margin:10px 0;backgro
 #education .tl .body::before{background:light-dark(#f1ecfb,#1a1726)}
 /* projects: faded electronics photo behind the cards */
 #projects{position:relative;overflow:hidden;background:light-dark(#f4f5f7,var(--bg))}
-#projects::before{content:"";position:absolute;inset:-12px;background:url(images/projects-bg.jpg) center/cover no-repeat;filter:blur(2px);opacity:.5;pointer-events:none}
+#projects::before{content:"";position:absolute;inset:-12px;background:url(images/projects-bg.svg) 0 0/880px auto repeat;filter:blur(1px);opacity:.5;pointer-events:none}
 #projects .wrap{position:relative}
