@@ -64,8 +64,8 @@
 (()=>{const d=document.getElementById('vd'),w=d.querySelector('.vwrap');
 document.querySelectorAll('.vcard').forEach(b=>b.addEventListener('click',()=>{w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${b.querySelector('b').textContent}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;d.showModal();}));
 const close=()=>{d.close();w.innerHTML='';};d.querySelector('.lb-x').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close();});d.addEventListener('close',()=>w.innerHTML='');
-const lb=document.getElementById('lb');if(lb&&lb.showModal){const im=lb.querySelector('img'),cap=lb.querySelector('p');
-document.querySelectorAll('.gitem, .dcert').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.getAttribute('href');im.alt=cap.textContent=a.querySelector('img').alt;lb.showModal();}));}})();
+addEventListener('DOMContentLoaded',()=>{const lb=document.getElementById('lb');if(lb&&lb.showModal){const im=lb.querySelector('img'),cap=lb.querySelector('p');
+document.querySelectorAll('.gitem, .dcert').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.getAttribute('href');im.alt=cap.textContent=a.querySelector('img').alt;lb.showModal();}));}});})();
 </script>
 
 <footer class="sfoot" id="contact"><div class="h-wrap">
