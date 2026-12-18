@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dance – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="The dance page of a personal portfolio: a short note on dance training and teaching, and a player with performance videos from the YouTube channel.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=33">
+</head>
+<body class="studio">
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="awards.html">Awards</a><a href="dance.html" aria-current="page">Dance</a><a href="#contact">Contact</a></div>
+</div></nav>
+<header class="page-head flush"><div class="wrap">
+  <p class="kicker">Beyond engineering</p>
+  <h1 id="page-h">Dance</h1>
+</div></header>
+
+<section class="band dance" aria-labelledby="page-h"><div class="wrap">
+  <div class="dance-intro">
+    <div>
+      <p class="lead2">Dance is a big part of my life outside engineering. I perform on stage, and since February 2023 I have taught as a dance instructor at the Bengal Academy of Fine Arts.</p>
+      <p>As an instructor, I plan routines for recitals and performances, conduct exams and coach students with constructive feedback. Dance taught me the same things engineering asks for: patience, precision and practice until the details are right.</p>
+      <ul class="dfacts">
+        <li><b>Since 2023</b><span>Dance instructor, Bengal Academy of Fine Arts</span></li>
+        <li><b>1st place</b><span>Dance, Holy Cross College co-curricular competition</span></li>
+      </ul>
+      <a class="btn pri" href="https://www.youtube.com/@ShrabaniPaul">Visit my YouTube channel →</a>
+    </div>
+    <div class="vframe">
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU2SziBISEq1Zw54MP-8ft4g" title="Dance performances by Shrabani Paul Dipi" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="vcap">My latest performances. Use the playlist button in the player to browse every video.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="sfoot" id="contact"><div class="h-wrap">
+  <div class="cta-inner small">
+    <div><p class="lbl">Contact</p><a class="fmail" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a></div>
+    <div class="cta-links"><a class="hb" href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">LinkedIn</a><a class="hb" href="cv.html">View CV</a><a class="hb" href="Shrabani_Paul_Dipi_CV.pdf" download>Download CV</a></div>
+  </div>
+  <nav class="flinks" aria-label="Footer"><a href="index.html"><span>01</span>Home</a><a href="about.html"><span>02</span>About</a><a href="education.html"><span>03</span>Education</a><a href="research.html"><span>04</span>Research</a><a href="experience.html"><span>05</span>Experience</a><a href="projects.html"><span>06</span>Projects</a><a href="skills.html"><span>07</span>Skills</a><a href="awards.html"><span>08</span>Awards</a><a href="dance.html"><span>09</span>Dance</a><a href="cv.html"><span>10</span>CV</a></nav>
+  <div class="fbar"><span><span class="dot live"></span>Dhaka, Bangladesh</span><span>© 2026 Shrabani Paul Dipi</span></div>
+</div></footer>
+
+<dialog id="lb" aria-label="Certificate viewer"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+{
+const d=document.getElementById("lb");
+if(d&&d.showModal){
+  const im=d.querySelector("img"),cap=d.querySelector("p");
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="images/cert-"]');
+    if(!a)return;
+    e.preventDefault();
+    im.src=a.getAttribute("href");
+    const t=a.querySelector("strong");
+    im.alt=cap.textContent=t?t.textContent:"Certificate";
+    d.showModal();
+  });
+  d.querySelector(".lb-x").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d)d.close();});
+}
+}
+</script>
+<script src="fx.js" defer></script>
+</body>
+</html>
