@@ -8,51 +8,87 @@
 <meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
+<body class="home">
 <nav aria-label="Site"><div class="wrap">
   <a class="me" href="index.html">Shrabani Paul Dipi</a>
   <div class="links"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="awards.html">Awards</a><a href="#contact">Contact</a></div>
 </div></nav>
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <p class="hi">Electrical and Electronic Engineer</p>
-    <h1>Shrabani Paul Dipi</h1>
-    <p class="lead">Working toward a Master’s degree and a research career in integrated circuit design and semiconductor technology.</p>
-    <div class="btns">
-      <a class="btn pri" href="cv.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>View CV</a>
-      <a class="btn" href="mailto:shrabani.eee@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-      <a class="btn" href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
-    </div>
-    <div class="stats">
-      <div><b>3.618</b><span>CGPA out of 4.00</span></div>
-      <div><b>24 / 144</b><span>Class rank, B.Sc. EEE</span></div>
-      <div><b>45 nm</b><span>Chip designed from RTL to layout</span></div>
-    </div>
-  </div>
-  <figure class="portrait"><img src="images/photo.jpg" alt="Portrait of Shrabani Paul Dipi" width="560" height="700"><figcaption><b>Currently</b>Semiconductor test trainee, iTest Bangladesh</figcaption></figure>
-</div></header>
 
-<section class="band" id="explore" aria-labelledby="ex-h"><div class="wrap">
-  <h2 id="ex-h">Explore</h2>
-  <div class="xgrid"><a class="xcard" href="about.html"><h3>About me</h3><p>Who I am, what drives me and my research interests.</p><span class="go">Open →</span></a><a class="xcard" href="research.html"><h3>Research</h3><p>EEG-based schizophrenia detection with deep CNNs, and a research poster.</p><span class="go">Open →</span></a><a class="xcard" href="projects.html"><h3>Projects</h3><p>Chip design, V93000 test programs, PCB design and electronics builds.</p><span class="go">Open →</span></a><a class="xcard" href="experience.html"><h3>Experience</h3><p>Semiconductor test training at iTest Bangladesh and internships.</p><span class="go">Open →</span></a><a class="xcard" href="education.html"><h3>Education</h3><p>B.Sc. in EEE at AUST, with results and coursework.</p><span class="go">Open →</span></a><a class="xcard" href="skills.html"><h3>Skills</h3><p>IC design, semiconductor test, signal processing and tools.</p><span class="go">Open →</span></a><a class="xcard" href="awards.html"><h3>Awards and leadership</h3><p>Scholarships, awards, leadership and volunteering.</p><span class="go">Open →</span></a><a class="xcard" href="cv.html"><h3>CV</h3><p>View or download my CV as a PDF.</p><span class="go">Open →</span></a></div>
+<header class="h-hero" id="top">
+  <canvas class="circuit" aria-hidden="true"></canvas>
+  <div class="h-wrap h-grid">
+    <div class="h-copy">
+      <p class="pill"><span class="dot"></span>B.Sc. in EEE · AUST · Dhaka</p>
+      <h1><span class="solid">Shrabani</span><span class="outline">Paul Dipi</span></h1>
+      <p class="h-role">Electrical and electronic engineer focused on <span class="rot" data-rotate='["IC design","semiconductor test","PCB design","signal processing"]'>IC design</span></p>
+      <p class="h-lead">Working toward a Master’s degree and a research career in integrated circuit design and semiconductor technology.</p>
+      <div class="h-btns">
+        <a class="hb pri" href="projects.html">View my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="hb" href="cv.html">View CV</a>
+        <a class="hb ghost" href="mailto:shrabani.eee@gmail.com" aria-label="Email">Email</a>
+        <a class="hb ghost" href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="h-photo" data-tilt>
+      <img src="images/photo.jpg" alt="Portrait of Shrabani Paul Dipi" width="560" height="700">
+      <figcaption class="status"><span class="dot live"></span><span><b>Currently</b>Semiconductor test trainee, iTest Bangladesh</span></figcaption>
+    </figure>
+  </div>
+  <div class="h-wrap h-stats">
+    <div><b data-count="3.618" data-dec="3">3.618</b><span>CGPA out of 4.00</span></div>
+    <div><b><span data-count="24">24</span> / 144</b><span>Class rank, B.Sc. EEE</span></div>
+    <div><b data-count="10">10</b><span>Projects documented</span></div>
+    <div><b data-count="45" data-suffix=" nm">45 nm</b><span>Chip taken from RTL to layout</span></div>
+  </div>
+</header>
+
+<div class="marquee" aria-label="Tools I use"><div class="track"><span>Cadence Virtuoso</span><i>✦</i><span>Cadence Genus</span><i>✦</i><span>Cadence Innovus</span><i>✦</i><span>Advantest V93000</span><i>✦</i><span>SmarTest</span><i>✦</i><span>Cadence Allegro</span><i>✦</i><span>KiCad</span><i>✦</i><span>Verilog</span><i>✦</i><span>VHDL</span><i>✦</i><span>ModelSim</span><i>✦</i><span>Quartus</span><i>✦</i><span>MATLAB</span><i>✦</i><span>Simulink</span><i>✦</i><span>PSpice</span><i>✦</i><span>OrCAD</span><i>✦</i><span>Proteus</span><i>✦</i><span>C++</span><i>✦</i><span>Python</span><i>✦</i><span>Tcl</span><i>✦</i><span>Linux</span><i>✦</i><span>Cadence Virtuoso</span><i>✦</i><span>Cadence Genus</span><i>✦</i><span>Cadence Innovus</span><i>✦</i><span>Advantest V93000</span><i>✦</i><span>SmarTest</span><i>✦</i><span>Cadence Allegro</span><i>✦</i><span>KiCad</span><i>✦</i><span>Verilog</span><i>✦</i><span>VHDL</span><i>✦</i><span>ModelSim</span><i>✦</i><span>Quartus</span><i>✦</i><span>MATLAB</span><i>✦</i><span>Simulink</span><i>✦</i><span>PSpice</span><i>✦</i><span>OrCAD</span><i>✦</i><span>Proteus</span><i>✦</i><span>C++</span><i>✦</i><span>Python</span><i>✦</i><span>Tcl</span><i>✦</i><span>Linux</span><i>✦</i></div></div>
+
+<section class="h-sec" aria-labelledby="f-h"><div class="h-wrap">
+  <div class="sec-head"><div><p class="lbl">What I work on</p><h2 id="f-h">Focus areas</h2></div><p class="side">Four areas, one goal: understanding chips from the device up to the tester.</p></div>
+  <div class="fgrid"><div class="fcard"><span class="no">01</span><h3>IC design</h3><p>RTL in Verilog through synthesis, place and route, and DRC/LVS sign-off on a 45 nm library.</p></div><div class="fcard"><span class="no">02</span><h3>Semiconductor test</h3><p>Test programs on the Advantest V93000: continuity, power short, IDDQ and functional tests in C++.</p></div><div class="fcard"><span class="no">03</span><h3>PCB and embedded</h3><p>Four-layer boards in KiCad and Allegro, with mains isolation, RF layout and microcontrollers.</p></div><div class="fcard"><span class="no">04</span><h3>Signal processing</h3><p>EEG analysis with wavelet scalograms and transfer learning on deep CNNs.</p></div></div>
 </div></section>
 
-<footer id="contact"><div class="wrap">
-  <div>
-    <h2>Contact</h2>
-    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
-  </div>
-  <dl>
-    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
-    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
-    <dt>Languages</dt><dd>Bangla (native), English</dd>
-    <dt>CV</dt><dd><a href="cv.html">View</a> · <a href="Shrabani_Paul_Dipi_CV.pdf" download>Download PDF</a></dd>
-  </dl>
-  <div class="end">© 2026 Shrabani Paul Dipi</div>
-</div></footer>
+<section class="h-sec" aria-labelledby="w-h"><div class="h-wrap">
+  <div class="sec-head"><div><p class="lbl">Selected work</p><h2 id="w-h">Featured projects</h2></div><a class="hb" href="projects.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  <div class="wgrid"><a class="wcard" href="project-v93000-test-program.html"><div class="pic"><img src="images/thumb-v93k.jpg" alt="" loading="lazy"></div><div class="wtxt"><span class="lbl">Semiconductor test / 2026</span><h3>Four-site test program on the Advantest V93000</h3><p>SN74HC595 shift register · SmarTest · custom C++ test methods</p><span class="more">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="wcard" href="project-washing-machine-fsm.html"><div class="pic"><img src="images/thumb-fsm.jpg" alt="" loading="lazy"></div><div class="wtxt"><span class="lbl">IC design / 2025</span><h3>Washing machine FSM, from RTL to layout</h3><p>Verilog · Cadence Genus at 200 MHz · Innovus with zero DRC and LVS errors</p><span class="more">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a><a class="wcard" href="project-esp32-relay-board.html"><div class="pic"><img src="images/relay-3d-low.jpg" alt="" loading="lazy"></div><div class="wtxt"><span class="lbl">PCB design / 2026</span><h3>Four-channel Wi-Fi relay board</h3><p>ESP32-C3 · four-layer KiCad PCB · 6 mm mains isolation</p><span class="more">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></a></div>
+</div></section>
 
+<section class="h-sec" aria-labelledby="r-h"><div class="h-wrap rgrid">
+  <div class="rtxt">
+    <p class="lbl">Research / Spring 2025</p>
+    <h2 id="r-h">Detecting schizophrenia from EEG with transfer learning</h2>
+    <p>My undergraduate thesis turns resting-state EEG into wavelet scalogram images and classifies them with pretrained deep CNNs. It was validated on two independent datasets and presented at the FYDP Poster Exhibition at AUST.</p>
+    <div class="flow"><span>Raw EEG</span><span>Morlet CWT</span><span>Transfer learning</span><span>Diagnosis</span></div>
+    <a class="hb" href="research.html">Read about my research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="rart">
+    <img src="images/scalogram-healthy-ds1.png" alt="Scalogram, healthy subject" loading="lazy">
+    <img src="images/scalogram-sz-ds1.png" alt="Scalogram, schizophrenia subject" loading="lazy">
+    <img src="images/scalogram-healthy-ds2.png" alt="Scalogram, healthy subject, second dataset" loading="lazy">
+    <img src="images/scalogram-sz-ds2.png" alt="Scalogram, schizophrenia subject, second dataset" loading="lazy">
+  </div>
+</div></section>
+
+<section class="h-sec" aria-labelledby="j-h"><div class="h-wrap">
+  <div class="sec-head"><div><p class="lbl">Journey</p><h2 id="j-h">How I got here</h2></div><a class="hb" href="experience.html">Experience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  <ol class="journey"><li class="jstep"><span class="yr">2018</span><h3>SSC, GPA 5.00</h3><p>Mohammadpur Preparatory School & College</p></li><li class="jstep"><span class="yr">2020</span><h3>HSC, GPA 5.00</h3><p>Holy Cross College</p></li><li class="jstep"><span class="yr">2022</span><h3>B.Sc. in EEE begins</h3><p>Ahsanullah University of Science and Technology</p></li><li class="jstep"><span class="yr">2025</span><h3>Undergraduate thesis</h3><p>EEG-based schizophrenia detection</p></li><li class="jstep"><span class="yr">2026</span><h3>Semiconductor test trainee</h3><p>iTest Bangladesh, Advantest V93000</p></li><li class="jstep next"><span class="yr">Next</span><h3>Master’s degree</h3><p>IC design and semiconductor technology</p></li></ol>
+</div></section>
+
+<section class="h-sec cta" id="contact" aria-labelledby="c-h"><div class="h-wrap">
+  <div class="cta-inner">
+    <div><p class="lbl">Let’s talk</p><h2 id="c-h">Looking for a Master’s position in IC design.</h2>
+    <p class="side">I am open to Master’s programmes, research assistantships and scholarships in semiconductor and IC design.</p></div>
+    <a class="hb pri big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <nav class="flinks" aria-label="Footer"><a href="index.html"><span>01</span>Home</a><a href="about.html"><span>02</span>About</a><a href="education.html"><span>03</span>Education</a><a href="research.html"><span>04</span>Research</a><a href="experience.html"><span>05</span>Experience</a><a href="projects.html"><span>06</span>Projects</a><a href="skills.html"><span>07</span>Skills</a><a href="awards.html"><span>08</span>Awards</a><a href="cv.html"><span>09</span>CV</a></nav>
+  <div class="fbar"><span><span class="dot live"></span>Open to Master’s and research opportunities · Dhaka, Bangladesh</span><span>© 2026 Shrabani Paul Dipi</span></div>
+</div></section>
+
+<script src="fx.js" defer></script>
 </body>
 </html>
