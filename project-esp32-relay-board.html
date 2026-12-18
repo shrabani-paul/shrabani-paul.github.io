@@ -24,9 +24,9 @@
 
 <h2 style="font-size:24px;margin:18px 0 8px">Overview</h2>
 <p class="mute">I designed a board that switches four 220 V AC loads from an ESP32-C3 microcontroller over Wi-Fi or Bluetooth LE. The board takes mains power directly, so the work was as much about safety and isolation as about the circuit itself. I drew the schematic in KiCad, built my own symbols and footprints for the relay, USB-C connector and chip antenna, and laid out a four-layer PCB with custom design rules that keep mains and low-voltage copper apart.</p>
-<div class="pstats"><div><b>4 relays</b><span>220 V AC outputs</span></div><div><b>4 layers</b><span>68 × 72 mm PCB</span></div><div><b>6 mm</b><span>mains to low-voltage clearance</span></div><div><b>83</b><span>footprints placed</span></div></div>
+<div class="pstats"><div><b>4 relays</b><span>220 V AC outputs</span></div><div><b>4 layers</b><span>68 × 72 mm PCB</span></div><div><b>6 mm</b><span>mains to low-voltage clearance</span></div><div><b>0</b><span>DRC errors, fully routed</span></div></div>
 
-<figure style="margin:22px 0 0"><img class="wide" src="images/relay-pcb-front.png" alt="Front copper and silkscreen of the four-layer relay board" width="1480" height="1560" loading="lazy" style="max-width:640px;display:block"><figcaption>Front of the PCB, drawn from my KiCad layout file. The mains side with the four relays and the AC-DC module is on the left. The ESP32-C3, USB-C port and buttons are on the right. The dark slots are milled cut-outs that isolate the two sides.</figcaption></figure>
+<figure style="margin:22px 0 0"><img class="wide" src="images/relay-3d-angle.jpg" alt="KiCad 3D render of the relay board" width="1600" height="1532" loading="lazy" style="max-width:680px;display:block"><figcaption>KiCad 3D view of the board. The mains side with the four relays, the screw terminal and the AC-DC module is on the left. The ESP32-C3, USB-C port and buttons are on the right. The slots between the relay pins are milled cut-outs that isolate the two sides.</figcaption></figure>
 
 <h2 style="font-size:24px;margin:34px 0 8px">How the circuit works</h2>
 <div class="grid2" style="align-items:start">
@@ -57,10 +57,10 @@
   </div>
 </div>
 
-<figure style="margin:26px 0 0"><div class="scroll"><img src="images/relay-sch-main.png" alt="Main schematic: ESP32-C3, power supply, USB-C and antenna" width="2401" height="1651" loading="lazy" style="display:block;min-width:720px;width:100%;height:auto"></div><figcaption>Main schematic: ESP32-C3, AC-DC supply and LDO, USB-C with ESD protection, crystal, antenna matching and buttons.</figcaption></figure>
+<figure style="margin:26px 0 0"><div class="scroll"><img src="images/relay-sch-main.png" alt="Main schematic: ESP32-C3, power supply, USB-C and antenna" width="2179" height="1494" loading="lazy" style="display:block;min-width:720px;width:100%;height:auto"></div><figcaption>Main schematic: ESP32-C3, AC-DC supply and LDO, USB-C with ESD protection, crystal, antenna matching and buttons.</figcaption></figure>
 
 <div class="figs2" style="margin-top:22px">
-  <figure><img class="wide" src="images/relay-sch-relays.png" alt="Relay sheet with four optocoupler-driven relay channels" width="1008" height="1620" loading="lazy"><figcaption>Relay sheet: four identical channels, each with an optocoupler, relay, flyback diode and indicator LED.</figcaption></figure>
+  <figure><img class="wide" src="images/relay-sch-relays.png" alt="Relay sheet with four optocoupler-driven relay channels" width="1360" height="1850" loading="lazy"><figcaption>Relay sheet: four identical channels, each with an optocoupler, relay, flyback diode and indicator LED.</figcaption></figure>
   <div>
     <h3 style="margin:0 0 6px">PCB layout decisions</h3>
     <ul>
@@ -73,7 +73,16 @@
   </div>
 </div>
 
-<figure style="margin:26px 0 0"><img class="wide" src="images/relay-pcb-back.png" alt="Back copper of the relay board" width="1480" height="1560" loading="lazy" style="max-width:460px;display:block"><figcaption>Back of the PCB. The wide track joins the Live line to all four relays.</figcaption></figure>
+<h2 style="font-size:24px;margin:34px 0 8px">Layout and verification</h2>
+<div class="grid2" style="align-items:start">
+  <figure><img class="wide" src="images/relay-layout.png" alt="PCB layout in the KiCad PCB editor" width="895" height="805" loading="lazy"><figcaption>Routed layout. Mains tracks are 2.5 mm wide in red (front), and the blue track on the back carries Live to all four relays.</figcaption></figure>
+  <figure><img class="wide" src="images/relay-layout-zones.png" alt="PCB layout with copper zones shown" width="901" height="806" loading="lazy"><figcaption>With copper zones shown. The ground pour covers only the low-voltage side and stops well short of the mains area.</figcaption></figure>
+</div>
+<figure style="margin:22px 0 0"><img class="wide" src="images/relay-drc.jpg" alt="KiCad design rules check with zero violations" width="1400" height="742" loading="lazy"><figcaption>Design rules check with zones refilled: 0 violations, 0 unconnected items and 0 unrouted nets, including the custom mains clearance rules.</figcaption></figure>
+<div class="grid2" style="margin-top:22px;align-items:start">
+  <figure><img class="wide" src="images/relay-3d-front.jpg" alt="Top view 3D render of the relay board" width="1200" height="1272" loading="lazy"><figcaption>Top view in the 3D viewer.</figcaption></figure>
+  <figure><img class="wide" src="images/relay-3d-low.jpg" alt="Low angle 3D render showing USB-C and buttons" width="1400" height="697" loading="lazy"><figcaption>Low-angle view of the USB-C port, the reset and boot buttons and the ESP32-C3.</figcaption></figure>
+</div>
 
 <div class="grid2" style="margin-top:30px;align-items:start">
   <div>
