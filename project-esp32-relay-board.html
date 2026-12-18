@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-C3 relay board – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering portfolio about a four-channel Wi-Fi relay board designed in KiCad around the ESP32-C3, with a mains AC-DC module, USB-C, optocoupler relay drivers, a chip antenna and a four-layer PCB with mains isolation rules. Readers see the schematics, the PCB layout and the design decisions.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">PCB design project · KiCad · December 2026</p>
+  <h1>Four-channel Wi-Fi relay board with the ESP32-C3</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:1000px;margin-left:max(0px,calc((100% - 1120px)/2))">
+
+<h2 style="font-size:24px;margin:18px 0 8px">Overview</h2>
+<p class="mute">I designed a board that switches four 220 V AC loads from an ESP32-C3 microcontroller over Wi-Fi or Bluetooth LE. The board takes mains power directly, so the work was as much about safety and isolation as about the circuit itself. I drew the schematic in KiCad, built my own symbols and footprints for the relay, USB-C connector and chip antenna, and laid out a four-layer PCB with custom design rules that keep mains and low-voltage copper apart.</p>
+<div class="pstats"><div><b>4 relays</b><span>220 V AC outputs</span></div><div><b>4 layers</b><span>68 × 72 mm PCB</span></div><div><b>6 mm</b><span>mains to low-voltage clearance</span></div><div><b>83</b><span>footprints placed</span></div></div>
+
+<figure style="margin:22px 0 0"><img class="wide" src="images/relay-pcb-front.png" alt="Front copper and silkscreen of the four-layer relay board" width="1480" height="1560" loading="lazy" style="max-width:640px;display:block"><figcaption>Front of the PCB, drawn from my KiCad layout file. The mains side with the four relays and the AC-DC module is on the left. The ESP32-C3, USB-C port and buttons are on the right. The dark slots are milled cut-outs that isolate the two sides.</figcaption></figure>
+
+<h2 style="font-size:24px;margin:34px 0 8px">How the circuit works</h2>
+<div class="grid2" style="align-items:start">
+  <div>
+    <h3 style="margin:0 0 6px">Power</h3>
+    <ul>
+      <li>A Hi-Link HLK-PM01 module converts 220 V AC from a screw terminal into 5 V (VBUS).</li>
+      <li>The board can also run from USB-C. A Schottky diode separates the USB supply from VBUS.</li>
+      <li>An XC6206 LDO regulator makes 3.3 V for the ESP32-C3, with a power LED.</li>
+    </ul>
+    <h3 style="margin:18px 0 6px">Microcontroller</h3>
+    <ul>
+      <li>ESP32-C3 in QFN-32 with a 40 MHz crystal and decoupling capacitors on every supply pin.</li>
+      <li>A 2.45 GHz chip antenna with a matching network (one inductor and two capacitors) on the RF input.</li>
+      <li>USB-C with native USB data lines, a USBLC6-2 ESD protection chip and 5.1 kΩ CC resistors.</li>
+      <li>Reset (EN) and boot buttons with RC debouncing, and a user LED on GPIO10.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin:0 0 6px">Relay channels</h3>
+    <ul>
+      <li>Four HF46F 5 V relays, each switching the Live line to its own output wire.</li>
+      <li>Each relay is driven through an optocoupler, so the microcontroller pins never connect to the relay coil directly.</li>
+      <li>Every coil has a 1N5819 flyback diode to absorb the voltage spike when the relay turns off.</li>
+      <li>An LED on each channel shows when the relay is on.</li>
+      <li>The four channels are one hierarchical sheet, so the circuit is drawn once and stays the same on every channel.</li>
+    </ul>
+  </div>
+</div>
+
+<figure style="margin:26px 0 0"><div class="scroll"><img src="images/relay-sch-main.png" alt="Main schematic: ESP32-C3, power supply, USB-C and antenna" width="2401" height="1651" loading="lazy" style="display:block;min-width:720px;width:100%;height:auto"></div><figcaption>Main schematic: ESP32-C3, AC-DC supply and LDO, USB-C with ESD protection, crystal, antenna matching and buttons.</figcaption></figure>
+
+<div class="figs2" style="margin-top:22px">
+  <figure><img class="wide" src="images/relay-sch-relays.png" alt="Relay sheet with four optocoupler-driven relay channels" width="1008" height="1620" loading="lazy"><figcaption>Relay sheet: four identical channels, each with an optocoupler, relay, flyback diode and indicator LED.</figcaption></figure>
+  <div>
+    <h3 style="margin:0 0 6px">PCB layout decisions</h3>
+    <ul>
+      <li><strong>Mains isolation:</strong> custom KiCad rules keep 6 mm between mains and low-voltage copper, and 3 mm between Live and Neutral.</li>
+      <li><strong>Mains on outer layers only:</strong> a rule blocks mains tracks, vias and zones on the inner layers.</li>
+      <li><strong>Milled slots:</strong> cut-outs between the relay contacts and the coil side add creepage distance.</li>
+      <li><strong>Track widths by net class:</strong> 2.5 mm for mains, 0.8 mm for 5 V, 0.5 mm for 3.3 V and 0.25 mm for signals.</li>
+      <li><strong>Four layers:</strong> the inner layers carry copper planes, and the antenna sits at the board edge, away from the relays.</li>
+    </ul>
+  </div>
+</div>
+
+<figure style="margin:26px 0 0"><img class="wide" src="images/relay-pcb-back.png" alt="Back copper of the relay board" width="1480" height="1560" loading="lazy" style="max-width:460px;display:block"><figcaption>Back of the PCB. The wide track joins the Live line to all four relays.</figcaption></figure>
+
+<div class="grid2" style="margin-top:30px;align-items:start">
+  <div>
+    <h3 style="margin:0 0 6px">Tools and parts</h3>
+    <div class="tags"><span>KiCad</span><span>ESP32-C3</span><span>Custom symbols and footprints</span><span>Hierarchical schematic</span><span>Custom design rules</span><span>4-layer PCB</span></div>
+  </div>
+  <div>
+    <h3 style="margin:0 0 6px">What I learned</h3>
+    <ul>
+      <li>How to plan a board around safety first, with clearance rules, slots and separate zones for mains and logic.</li>
+      <li>How to use net classes and custom rules so the design rule check enforces the safety limits.</li>
+      <li>How to support an RF microcontroller with a crystal, decoupling and an antenna matching network.</li>
+    </ul>
+  </div>
+</div>
+<p style="margin-top:28px"><a class="back" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>
