@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="The education page of an academic portfolio for an electrical and electronic engineer focused on semiconductors and integrated circuit design.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="education.html" aria-current="page">Education</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="awards.html">Awards</a><a href="#contact">Contact</a></div>
+</div></nav>
+<header class="page-head flush"><div class="wrap">
+  <p class="kicker">Degrees, results and coursework</p>
+  <h1 id="page-h">Education</h1>
+</div></header>
+
+<section class="band alt" id="education" aria-labelledby="page-h"><div class="wrap">
+  <ol class="tl">
+    <li><div class="yr">2022 – 2026</div><div class="body">
+      <h3>Bachelor of Science in Electrical and Electronic Engineering</h3>
+      <div class="meta"><span><a href="https://www.aust.edu/">Ahsanullah University of Science and Technology</a>, Dhaka</span><span class="when">May 2022 – Jul 2026</span></div>
+      <p>CGPA 3.618 / 4.00, ranked 24th of 144. 165 credit hours over a 4-year, 8-semester degree. Key coursework:</p>
+      <ul>
+        <li><strong>Integrated circuits and VLSI:</strong> RTL design, logic synthesis, physical implementation and layout (Verilog, Cadence)</li>
+        <li><strong>Semiconductor devices and physics:</strong> solid-state, compound-semiconductor and hetero-junction devices, optoelectronics, processing and fabrication technology</li>
+        <li><strong>Electronics and signals:</strong> analog and digital circuit design and simulation, signal processing, filter design</li>
+        <li><strong>Systems:</strong> microprocessors and digital system design, control systems, power electronics</li>
+      </ul>
+    </div></li>
+    <li><div class="yr">2018 – 2020</div><div class="body">
+      <h3>Higher Secondary Certificate (Science)</h3>
+      <div class="meta"><span><a href="https://www.hcc.edu.bd/">Holy Cross College</a>, Dhaka</span></div>
+      <p>GPA 5.00 / 5.00 (passed 2020). Physics, Chemistry, Higher Mathematics, Biology, ICT.</p>
+    </div></li>
+    <li><div class="yr">2018</div><div class="body">
+      <h3>Secondary School Certificate (Science)</h3>
+      <div class="meta"><span><a href="https://mpsc.edu.bd/">Mohammadpur Preparatory School &amp; College</a>, Dhaka</span></div>
+      <p>GPA 5.00 / 5.00. School prefect, 2017.</p>
+    </div></li>
+  </ol>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+    <dt>Languages</dt><dd>Bangla (native), English</dd>
+    <dt>CV</dt><dd><a href="cv.html">View</a> · <a href="Shrabani_Paul_Dipi_CV.pdf" download>Download PDF</a></dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+
+<dialog id="lb" aria-label="Certificate viewer"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+{
+const d=document.getElementById("lb");
+if(d&&d.showModal){
+  const im=d.querySelector("img"),cap=d.querySelector("p");
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="images/cert-"]');
+    if(!a)return;
+    e.preventDefault();
+    im.src=a.getAttribute("href");
+    const t=a.querySelector("strong");
+    im.alt=cap.textContent=t?t.textContent:"Certificate";
+    d.showModal();
+  });
+  d.querySelector(".lb-x").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d)d.close();});
+}
+}
+</script>
+</body>
+</html>

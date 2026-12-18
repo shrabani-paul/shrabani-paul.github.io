@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="The experience page of an academic portfolio for an electrical and electronic engineer focused on semiconductors and integrated circuit design.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="research.html">Research</a><a href="experience.html" aria-current="page">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="awards.html">Awards</a><a href="#contact">Contact</a></div>
+</div></nav>
+<header class="page-head flush"><div class="wrap">
+  <p class="kicker">Industry training and internships</p>
+  <h1 id="page-h">Experience</h1>
+</div></header>
+
+<section class="band alt" id="experience" aria-labelledby="page-h"><div class="wrap">
+  <ol class="tl">
+    <li><div class="yr">Sep 2026 – now</div><div class="body">
+      <h3>Trainee, <a href="https://www.mj-group.com/itest-bangladesh-limited">iTest Bangladesh Limited</a></h3>
+      <div class="meta"><span>Paid 3-month traineeship under <a href="https://bsia-bd.org/">BSIA</a> and the SICIP programme, Dhaka</span></div>
+      <ul>
+        <li>Write and run test programs for chips on the Advantest V93000, an industry-standard chip testing system.</li>
+        <li>Test chips for connection faults, power problems, electrical limits and timing performance.</li>
+        <li>Learning how chip defects are detected, and how chips are designed to be easier to test (Design for Testability).</li>
+        <li>Completed a PCB routing assignment in Cadence Allegro on an Advantest V93000 load board design, routing connections between tester channels, device power supplies and the BGA device under test.</li>
+      </ul>
+    </div></li>
+    <li><div class="yr">Jan 2025</div><div class="body">
+      <h3>FPGA Acceleration for Machine Learning Applications</h3>
+      <div class="meta"><span>Workshop facilitated by the University of Siegen, Germany</span><a href="images/cert-fpga-workshop.jpg">View certificate</a></div>
+      <p>A day-long hands-on workshop on how FPGA technology can optimise ML applications, bridging software and hardware efficiency.</p>
+    </div></li>
+    <li><div class="yr">Training</div><div class="body">
+      <h3>Hands-on Training on Programmable Logic Controllers</h3>
+      <p>PLCs and industrial automation.</p>
+    </div></li>
+  </ol>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+    <dt>Languages</dt><dd>Bangla (native), English</dd>
+    <dt>CV</dt><dd><a href="cv.html">View</a> · <a href="Shrabani_Paul_Dipi_CV.pdf" download>Download PDF</a></dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+
+<dialog id="lb" aria-label="Certificate viewer"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+{
+const d=document.getElementById("lb");
+if(d&&d.showModal){
+  const im=d.querySelector("img"),cap=d.querySelector("p");
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="images/cert-"]');
+    if(!a)return;
+    e.preventDefault();
+    im.src=a.getAttribute("href");
+    const t=a.querySelector("strong");
+    im.alt=cap.textContent=t?t.textContent:"Certificate";
+    d.showModal();
+  });
+  d.querySelector(".lb-x").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d)d.close();});
+}
+}
+</script>
+</body>
+</html>

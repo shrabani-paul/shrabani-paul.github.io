@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="The research page of an academic portfolio for an electrical and electronic engineer focused on semiconductors and integrated circuit design.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=22">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="research.html" aria-current="page">Research</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="awards.html">Awards</a><a href="#contact">Contact</a></div>
+</div></nav>
+<header class="page-head flush"><div class="wrap">
+  <p class="kicker">Thesis and research exhibitions</p>
+  <h1 id="page-h">Research</h1>
+</div></header>
+
+<section class="band" id="research" aria-labelledby="page-h"><div class="wrap">
+  <article class="feature">
+    <div>
+      <h3>Undergraduate thesis: Transfer learning-based schizophrenia detection using EEG signals</h3>
+      <div class="meta"><span>Supervisor: Dr. Monjur Morshed, Dept. of EEE, AUST</span><span class="when">Spring 2025</span></div>
+      <p class="mute">An automated, low-cost screening system that converts resting-state EEG into wavelet scalogram images and classifies them with pretrained deep CNNs through transfer learning. Validated on two independent EEG datasets; best accuracy with DenseNet201.</p>
+      <div class="flow" aria-label="Method"><span>Raw EEG</span><i>→</i><span>Morlet CWT scalograms</span><i>→</i><span>Transfer learning</span><i>→</i><span>Healthy vs. schizophrenia</span></div>
+      <p class="mute" style="font-size:15px">Presented at the FYDP Poster Exhibition and Competition, AUST EEE, Spring 2025. <a href="images/cert-fydp-participation.jpg">View certificate</a></p>
+      <p class="more"><a class="btn pri" href="thesis.html">Read the full thesis summary →</a></p>
+    </div>
+    <div class="art">
+      <div class="grid">
+        <img src="images/scalogram-healthy-ds1.png" alt="EEG scalogram of a healthy subject" width="224" height="224" loading="lazy">
+        <img src="images/scalogram-sz-ds1.png" alt="EEG scalogram of a schizophrenia subject" width="224" height="224" loading="lazy">
+        <img src="images/scalogram-healthy-ds2.png" alt="EEG scalogram of a healthy subject, second dataset" width="224" height="224" loading="lazy">
+        <img src="images/scalogram-sz-ds2.png" alt="EEG scalogram of a schizophrenia subject, second dataset" width="224" height="224" loading="lazy">
+      </div>
+      <div class="badge"><b>96.84%</b><span>best accuracy, DenseNet201</span></div>
+    </div>
+  </article>
+  <article class="sub">
+    <div>
+      <h3>Research poster: Intertwining Alternative Technologies for Sustainable Space Exploration</h3>
+      <div class="meta"><span>Research Odyssey inter-university research exhibition, AUST · Team AeroNova</span><span class="when">March 2025</span><a href="images/cert-research-odyssey.jpg">View certificate</a></div>
+      <p class="mute" style="margin:0">A review of how solar and nuclear energy, 3D printed thrusters and robotics could work together to make deep space missions more efficient and sustainable.</p>
+    </div>
+    <a class="btn" href="poster-space-exploration.html">View details →</a>
+  </article>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+    <dt>Languages</dt><dd>Bangla (native), English</dd>
+    <dt>CV</dt><dd><a href="cv.html">View</a> · <a href="Shrabani_Paul_Dipi_CV.pdf" download>Download PDF</a></dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+
+<dialog id="lb" aria-label="Certificate viewer"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+{
+const d=document.getElementById("lb");
+if(d&&d.showModal){
+  const im=d.querySelector("img"),cap=d.querySelector("p");
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="images/cert-"]');
+    if(!a)return;
+    e.preventDefault();
+    im.src=a.getAttribute("href");
+    const t=a.querySelector("strong");
+    im.alt=cap.textContent=t?t.textContent:"Certificate";
+    d.showModal();
+  });
+  d.querySelector(".lb-x").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d)d.close();});
+}
+}
+</script>
+</body>
+</html>

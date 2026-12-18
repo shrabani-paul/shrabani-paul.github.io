@@ -208,3 +208,15 @@ details.src{border:1px solid var(--line);border-radius:8px;margin:10px 0;backgro
 .pcard .tags span,.skills .tags span{background:var(--card)}
 .panel{background:light-dark(#e9eef6,#16202e);border-color:light-dark(#d9e1ee,#243042)}
 :root[data-theme=dark] .interests{background:#2a1c21;color:#f2e3e7;border-color:#3a2a30}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .interests{background:#2a1c21;color:#f2e3e7;border-color:#3a2a30}}
+
+/* multi-page */
+nav .links a[aria-current=page]{color:#fff;background:rgb(255 255 255/.12)}
+.page-head.flush{margin-bottom:0}
+.page-head.flush + .band{padding-top:clamp(32px,4vw,52px)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.xcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 22px 18px;text-decoration:none;color:var(--ink)!important;transition:transform .2s,box-shadow .2s,border-color .2s}
+.xcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgb(15 30 60/.08);border-color:var(--blue)}
+.xcard h3{margin:0 0 6px}
+.xcard p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+.xcard .go{margin-top:auto;padding-top:14px;font-weight:600;font-size:15px;color:var(--blue)}
+@media(prefers-color-scheme:dark){.xcard{background:var(--card)}}

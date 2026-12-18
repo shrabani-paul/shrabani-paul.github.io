@@ -4,23 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shrabani Paul Dipi</title>
-<meta name="claude:search" content="A one-page academic portfolio for an electrical and electronic engineering graduate focused on semiconductors and integrated circuit design. Visitors read about education, thesis research, chip design and electronics projects with photos, industry training, skills and awards, and can download the CV. Deep ink opening band with a large portrait and key figures, white sections with image cards, like a polished personal website or online CV.">
+<meta name="claude:search" content="The home page of an academic portfolio for an electrical and electronic engineering graduate focused on semiconductors and integrated circuit design. Dark opening band with portrait and key figures, then cards linking to separate pages for about, research, projects, experience, education, skills and awards.">
 <meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap">
-  <a class="me" href="#top">Shrabani Paul Dipi</a>
-  <div class="links">
-    <a href="#about">About</a><a href="#education">Education</a><a href="#research">Research</a>
-    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-    <a href="#awards">Awards</a><a href="#contact">Contact</a>
-  </div>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="awards.html">Awards</a><a href="#contact">Contact</a></div>
 </div></nav>
-
 <header class="hero" id="top"><div class="wrap">
   <div>
     <p class="hi">Electrical and Electronic Engineer</p>
@@ -40,138 +35,9 @@
   <figure class="portrait"><img src="images/photo.jpg" alt="Portrait of Shrabani Paul Dipi" width="560" height="700"><figcaption><b>Currently</b>Semiconductor test trainee, iTest Bangladesh</figcaption></figure>
 </div></header>
 
-<section class="band about" id="about" aria-labelledby="about-h"><div class="wrap">
-  <div>
-    <h2 id="about-h">About me</h2>
-    <p>I am an electronics engineer who wants to contribute to Bangladesh’s growing semiconductor industry. During my studies, I developed a strong interest in how semiconductor devices work and how they come together in integrated circuits.</p>
-    <p>I work with patience and precision, and I enjoy problems that demand both. Through a Master’s degree, I want to build toward research and a long-term career in integrated circuit design and semiconductor technology.</p>
-  </div>
-  <aside class="interests" aria-labelledby="int-h">
-    <h3 id="int-h">Research interests</h3>
-    <ul>
-      <li><strong>VLSI and digital IC design</strong><span>RTL to GDSII flow, synthesis and verification</span></li>
-      <li><strong>Semiconductor devices and physics</strong><span>Device behaviour and its effect on circuit design</span></li>
-      <li><strong>Physical design and layout</strong><span>Placement, routing, DRC and LVS sign-off</span></li>
-      <li><strong>Semiconductor test and DFT</strong><span>Test programs on the Advantest V93000</span></li>
-      <li><strong>Signal processing</strong><span>Biomedical signals and machine learning</span></li>
-    </ul>
-  </aside>
-</div></section>
-
-<section class="band alt" id="education" aria-labelledby="edu-h"><div class="wrap">
-  <h2 id="edu-h">Education</h2>
-  <ol class="tl">
-    <li><div class="yr">2022 – 2026</div><div class="body">
-      <h3>Bachelor of Science in Electrical and Electronic Engineering</h3>
-      <div class="meta"><span><a href="https://www.aust.edu/">Ahsanullah University of Science and Technology</a>, Dhaka</span><span class="when">May 2022 – Jul 2026</span></div>
-      <p>CGPA 3.618 / 4.00, ranked 24th of 144. 165 credit hours over a 4-year, 8-semester degree. Key coursework:</p>
-      <ul>
-        <li><strong>Integrated circuits and VLSI:</strong> RTL design, logic synthesis, physical implementation and layout (Verilog, Cadence)</li>
-        <li><strong>Semiconductor devices and physics:</strong> solid-state, compound-semiconductor and hetero-junction devices, optoelectronics, processing and fabrication technology</li>
-        <li><strong>Electronics and signals:</strong> analog and digital circuit design and simulation, signal processing, filter design</li>
-        <li><strong>Systems:</strong> microprocessors and digital system design, control systems, power electronics</li>
-      </ul>
-    </div></li>
-    <li><div class="yr">2018 – 2020</div><div class="body">
-      <h3>Higher Secondary Certificate (Science)</h3>
-      <div class="meta"><span><a href="https://www.hcc.edu.bd/">Holy Cross College</a>, Dhaka</span></div>
-      <p>GPA 5.00 / 5.00 (passed 2020). Physics, Chemistry, Higher Mathematics, Biology, ICT.</p>
-    </div></li>
-    <li><div class="yr">2018</div><div class="body">
-      <h3>Secondary School Certificate (Science)</h3>
-      <div class="meta"><span><a href="https://mpsc.edu.bd/">Mohammadpur Preparatory School &amp; College</a>, Dhaka</span></div>
-      <p>GPA 5.00 / 5.00. School prefect, 2017.</p>
-    </div></li>
-  </ol>
-</div></section>
-
-<section class="band" id="research" aria-labelledby="res-h"><div class="wrap">
-  <h2 id="res-h">Research</h2>
-  <article class="feature">
-    <div>
-      <h3>Undergraduate thesis: Transfer learning-based schizophrenia detection using EEG signals</h3>
-      <div class="meta"><span>Supervisor: Dr. Monjur Morshed, Dept. of EEE, AUST</span><span class="when">Spring 2025</span></div>
-      <p class="mute">An automated, low-cost screening system that converts resting-state EEG into wavelet scalogram images and classifies them with pretrained deep CNNs through transfer learning. Validated on two independent EEG datasets; best accuracy with DenseNet201.</p>
-      <div class="flow" aria-label="Method"><span>Raw EEG</span><i>→</i><span>Morlet CWT scalograms</span><i>→</i><span>Transfer learning</span><i>→</i><span>Healthy vs. schizophrenia</span></div>
-      <p class="mute" style="font-size:15px">Presented at the FYDP Poster Exhibition and Competition, AUST EEE, Spring 2025. <a href="images/cert-fydp-participation.jpg">View certificate</a></p>
-      <p class="more"><a class="btn pri" href="thesis.html">Read the full thesis summary →</a></p>
-    </div>
-    <div class="art">
-      <div class="grid">
-        <img src="images/scalogram-healthy-ds1.png" alt="EEG scalogram of a healthy subject" width="224" height="224" loading="lazy">
-        <img src="images/scalogram-sz-ds1.png" alt="EEG scalogram of a schizophrenia subject" width="224" height="224" loading="lazy">
-        <img src="images/scalogram-healthy-ds2.png" alt="EEG scalogram of a healthy subject, second dataset" width="224" height="224" loading="lazy">
-        <img src="images/scalogram-sz-ds2.png" alt="EEG scalogram of a schizophrenia subject, second dataset" width="224" height="224" loading="lazy">
-      </div>
-      <div class="badge"><b>96.84%</b><span>best accuracy, DenseNet201</span></div>
-    </div>
-  </article>
-  <article class="sub">
-    <div>
-      <h3>Research poster: Intertwining Alternative Technologies for Sustainable Space Exploration</h3>
-      <div class="meta"><span>Research Odyssey inter-university research exhibition, AUST · Team AeroNova</span><span class="when">March 2025</span><a href="images/cert-research-odyssey.jpg">View certificate</a></div>
-      <p class="mute" style="margin:0">A review of how solar and nuclear energy, 3D printed thrusters and robotics could work together to make deep space missions more efficient and sustainable.</p>
-    </div>
-    <a class="btn" href="poster-space-exploration.html">View details →</a>
-  </article>
-</div></section>
-
-<section class="band alt" id="experience" aria-labelledby="exp-h"><div class="wrap">
-  <h2 id="exp-h">Experience</h2>
-  <ol class="tl">
-    <li><div class="yr">Sep 2026 – now</div><div class="body">
-      <h3>Trainee, <a href="https://www.mj-group.com/itest-bangladesh-limited">iTest Bangladesh Limited</a></h3>
-      <div class="meta"><span>Paid 3-month traineeship under <a href="https://bsia-bd.org/">BSIA</a> and the SICIP programme, Dhaka</span></div>
-      <ul>
-        <li>Write and run test programs for chips on the Advantest V93000, an industry-standard chip testing system.</li>
-        <li>Test chips for connection faults, power problems, electrical limits and timing performance.</li>
-        <li>Learning how chip defects are detected, and how chips are designed to be easier to test (Design for Testability).</li>
-        <li>Completed a PCB routing assignment in Cadence Allegro on an Advantest V93000 load board design, routing connections between tester channels, device power supplies and the BGA device under test.</li>
-      </ul>
-    </div></li>
-    <li><div class="yr">Jan 2025</div><div class="body">
-      <h3>FPGA Acceleration for Machine Learning Applications</h3>
-      <div class="meta"><span>Workshop facilitated by the University of Siegen, Germany</span><a href="images/cert-fpga-workshop.jpg">View certificate</a></div>
-      <p>A day-long hands-on workshop on how FPGA technology can optimise ML applications, bridging software and hardware efficiency.</p>
-    </div></li>
-    <li><div class="yr">Training</div><div class="body">
-      <h3>Hands-on Training on Programmable Logic Controllers</h3>
-      <p>PLCs and industrial automation.</p>
-    </div></li>
-  </ol>
-</div></section>
-
-<section class="band" id="projects" aria-labelledby="proj-h"><div class="wrap">
-  <h2 id="proj-h">Projects</h2>
-  <div class="pgrid" id="projlist"></div>
-</div></section>
-
-<section class="band alt" id="skills" aria-labelledby="sk-h"><div class="wrap">
-  <h2 id="sk-h">Skills</h2>
-  <div class="skills" id="skilllist"></div>
-</div></section>
-
-<section class="band" id="awards" aria-labelledby="aw-h"><div class="wrap grid2">
-  <div class="panel">
-    <h2 id="aw-h">Honours and awards</h2>
-    <ul class="list">
-      <li><strong>Merit-Based Tuition Scholarship</strong>, AUST, 4th year 1st semester (semester GPA 3.90)</li>
-      <li><strong>Merit-Based Tuition Scholarship</strong>, AUST, 3rd year 1st semester (semester GPA 3.865)</li>
-      <li><strong>Best Researcher Award</strong>, Khude Gobeshok Shommelon (Young Researcher Summit), 2016, school level</li>
-      <li><strong>1st place, Dance</strong>, Holy Cross College co-curricular competition</li>
-    </ul>
-  </div>
-  <div class="panel">
-    <h2>Leadership and volunteering</h2>
-    <ul class="list">
-      <li><strong>Organizing Committee Member</strong>, FYDP Poster Exhibition and Competition, Fall 2024, AUST EEE (certificate of appreciation). <a href="images/cert-fydp-organizer.jpg">View certificate</a></li>
-      <li><strong>Co-Founder and Volunteer</strong>, Biborton Club (2015 – present): supporting underprivileged children’s access to education, nutrition and safe accommodation</li>
-      <li><strong>Dance Instructor</strong>, Bengal Academy of Fine Arts (February 2023 – present): plan routines for recitals and performances, conduct exams and coach students with constructive feedback</li>
-      <li><strong>School Prefect</strong>, Mohammadpur Preparatory School &amp; College (2017)</li>
-      <li><strong>Vice President</strong>, MPSC Science Club (2017 – 2018)</li>
-      <li><strong>Science Club member</strong>, Holy Cross College (2018 – 2020): took part in the Math, Physics and Chemistry Olympiads; program and Alpona committees</li>
-    </ul>
-  </div>
+<section class="band" id="explore" aria-labelledby="ex-h"><div class="wrap">
+  <h2 id="ex-h">Explore</h2>
+  <div class="xgrid"><a class="xcard" href="about.html"><h3>About me</h3><p>Who I am, what drives me and my research interests.</p><span class="go">Open →</span></a><a class="xcard" href="research.html"><h3>Research</h3><p>EEG-based schizophrenia detection with deep CNNs, and a research poster.</p><span class="go">Open →</span></a><a class="xcard" href="projects.html"><h3>Projects</h3><p>Chip design, V93000 test programs, PCB design and electronics builds.</p><span class="go">Open →</span></a><a class="xcard" href="experience.html"><h3>Experience</h3><p>Semiconductor test training at iTest Bangladesh and internships.</p><span class="go">Open →</span></a><a class="xcard" href="education.html"><h3>Education</h3><p>B.Sc. in EEE at AUST, with results and coursework.</p><span class="go">Open →</span></a><a class="xcard" href="skills.html"><h3>Skills</h3><p>IC design, semiconductor test, signal processing and tools.</p><span class="go">Open →</span></a><a class="xcard" href="awards.html"><h3>Awards and leadership</h3><p>Scholarships, awards, leadership and volunteering.</p><span class="go">Open →</span></a><a class="xcard" href="cv.html"><h3>CV</h3><p>View or download my CV as a PDF.</p><span class="go">Open →</span></a></div>
 </div></section>
 
 <footer id="contact"><div class="wrap">
@@ -188,43 +54,5 @@
   <div class="end">© 2026 Shrabani Paul Dipi</div>
 </div></footer>
 
-<script>
-{
-const projects=[{"t": "Four-site test program for the SN74HC595 on the Advantest V93000", "d": "A complete SmarTest test program built in a six-hour iTest exam: pin, level, timing and wavetable setup for four sites, plus custom C++ tests for continuity, power short, dynamic IDDQ and a shift-register character test using Digital Capture.", "k": ["Advantest V93000", "SmarTest", "C++", "Digital Capture"], "u": "project-v93000-test-program.html"}, {"t": "Four-channel Wi-Fi relay board with the ESP32-C3", "d": "A 220 V AC relay board designed in KiCad: ESP32-C3 with chip antenna, USB-C, an AC-DC module, optocoupler relay drivers and a four-layer PCB with custom rules for 6 mm mains isolation.", "k": ["KiCad", "PCB design", "ESP32-C3", "Mains safety"], "u": "project-esp32-relay-board.html"}, {"t": "Automatic washing machine controller (FSM): RTL to layout", "d": "A seven-state FSM in Verilog taken through the full ASIC flow on a 45 nm library: verified in ModelSim, synthesized in Cadence Genus at 200 MHz, and placed and routed in Innovus with zero DRC and LVS violations.", "k": ["Verilog", "ModelSim", "Cadence Genus", "Cadence Innovus"], "u": "project-washing-machine-fsm.html"}, {"t": "Automatic AC voltage stabilizer", "d": "An Arduino-controlled stabilizer built around a hand-wound 450 VA autotransformer. It holds a 130–300 V input to 220 V ± 5% and cuts off the load outside that range.", "k": ["Arduino", "Autotransformer design", "Relays", "Power systems"], "u": "project-voltage-stabilizer.html"}, {"t": "Walkie-talkie development", "d": "A pair of handheld two-way radios built around Arduino controllers and wireless transceiver modules, in custom enclosures, tested for signal clarity and range.", "k": ["Arduino", "Wireless communication", "Hardware"], "u": "project-walkie-talkie.html"}, {"t": "Electrical wiring layout of a residential house (AutoCAD)", "d": "A complete electrical layout for a single-storey home in AutoCAD: lights, fans and exhaust fans in every room, wired from a main distribution board through sub-distribution boards.", "k": ["AutoCAD", "Electrical services design", "A3 plot"], "u": "project-house-wiring-autocad.html"}, {"t": "Tea and coffee vending machine using logic circuits", "d": "Combinational logic that dispenses tea or coffee only after a coin is inserted and flags a wrong press when both buttons are pressed, designed and simulated in Quartus.", "k": ["Digital logic", "Quartus", "Boolean algebra"], "u": "project-vending-machine-logic.html"}, {"t": "Temperature-controlled automatic fan", "d": "A thermistor and op-amp comparator circuit that switches a cooling fan on through an NPN transistor when it gets hot, and off again when it cools.", "k": ["Op-amp comparator", "Thermistor", "Transistor switching"], "u": "project-temperature-controlled-fan.html"}, {"t": "Food ordering system in C++", "d": "A menu-driven console application with separate admin and buyer modes, file-based product storage, and automatic receipts with discounts, built with object-oriented C++.", "k": ["C++", "OOP", "File handling"], "u": "project-food-ordering-system-cpp.html"}, {"t": "Noise Nirvana: noise cancellation app in MATLAB", "d": "A MATLAB App Designer tool that loads an audio clip, removes low-frequency machine noise with a Butterworth band-stop filter, and plays back the cleaned sound.", "k": ["MATLAB App Designer", "Butterworth filter", "Audio"], "u": "project-audio-signal-processing.html"}];
-const pics={"project-esp32-relay-board.html":["thumb-relay.jpg","PCB layout of the ESP32-C3 relay board"],"project-v93000-test-program.html":["thumb-v93k.jpg","SmarTest pattern editor for the character test"],"project-washing-machine-fsm.html":["thumb-fsm.jpg","Innovus layout of the FSM"],"project-voltage-stabilizer.html":["thumb-stab.jpg","Inside the voltage stabilizer"],"project-walkie-talkie.html":["thumb-wt.jpg","The two walkie-talkie units"],"project-house-wiring-autocad.html":["thumb-house.jpg","AutoCAD wiring plan"],"project-vending-machine-logic.html":["thumb-vend.jpg","Vending machine logic circuit"],"project-temperature-controlled-fan.html":["thumb-fan.jpg","Temperature-controlled fan prototype"],"project-audio-signal-processing.html":["thumb-noise.jpg","Noise Nirvana app window"]};
-const term=`  ______________________________\n\n       Supermarket Main Menu\n  ______________________________\n\n   |  1) Adminstrator  |\n   |  2) Buyer         |\n   |  3) Exit          |\n\n  Please select one option!`;
-const skills=[
-  ["IC design and verification",["RTL design in Verilog","Testbench and functional verification","Logic synthesis and STA (SDC)","Physical design: floorplan, P&R, CTS","DRC / LVS sign-off","CMOS design and layout"]],
-  ["Semiconductor test",["Chip test programs on Advantest V93000 (SmarTest)","Connectivity, power, DC and timing tests","Design for Testability (DFT)","Load board PCB routing (Cadence Allegro)"]],
-  ["Signal processing and machine learning",["EEG / biomedical signal processing","Time-frequency analysis (CWT, FFT)","Transfer learning with CNNs","Digital filter design"]],
-  ["Electronics and embedded systems",["Analog and digital circuit design","Arduino-based control","Transformer and power circuit design","Electrical layout drawing (AutoCAD)"]],
-  ["Tools and languages",["Cadence Virtuoso, Genus, Innovus","ModelSim","Quartus","MATLAB, Simulink","PSpice, OrCAD, Proteus","VHDL","C, C++","Python","Tcl","Linux shell"]]
-];
-const $=id=>document.getElementById(id);
-$("projlist").innerHTML=projects.map(p=>{const im=pics[p.u];return `<a class="pcard" href="${p.u}"><div class="pic">${im?`<img src="images/${im[0]}" alt="${im[1]}" width="720" height="450">`:`<pre aria-hidden="true">${term}</pre>`}</div><div class="txt"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.k.map(x=>`<span>${x}</span>`).join("")}</div><span class="go">View details →</span></div></a>`}).join("");
-$("skilllist").innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
-}
-</script>
-
-<dialog id="lb" aria-label="Certificate viewer"><button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p></dialog>
-<script>
-{
-const d=document.getElementById("lb");
-if(d&&d.showModal){
-  const im=d.querySelector("img"),cap=d.querySelector("p");
-  document.addEventListener("click",e=>{
-    const a=e.target.closest('a[href^="images/cert-"]');
-    if(!a)return;
-    e.preventDefault();
-    im.src=a.getAttribute("href");
-    const t=a.querySelector("strong");
-    im.alt=cap.textContent=t?t.textContent:"Certificate";
-    d.showModal();
-  });
-  d.querySelector(".lb-x").addEventListener("click",()=>d.close());
-  d.addEventListener("click",e=>{if(e.target===d)d.close();});
-}
-}
-</script>
 </body>
 </html>
