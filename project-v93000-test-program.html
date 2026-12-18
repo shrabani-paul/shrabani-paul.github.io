@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V93000 test program – Shrabani Paul Dipi</title>
+<meta name="claude:search" content="A project detail page of an engineering portfolio about a four-site semiconductor test program for the SN74HC595 shift register on the Advantest V93000 tester. Readers see the device setup, pin channel map, level and timing specs, wavetables, the test flow, a pattern, and the custom C++ test methods for continuity, power short, IDDQ and a character test using digital capture.">
+<meta name="description" content="Shrabani Paul Dipi, electrical and electronic engineer focused on integrated circuit design and semiconductor technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="me" href="index.html">Shrabani Paul Dipi</a>
+  <div class="links"><a href="index.html">← Back to portfolio</a><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+<header class="page-head"><div class="wrap">
+  <p class="kicker">iTest Bangladesh traineeship · Test program development exam · December 2026</p>
+  <h1>Four-site test program for the SN74HC595 shift register on the Advantest V93000</h1>
+</div></header>
+<section class="band" style="padding-top:12px"><div class="wrap" style="max-width:1000px;margin-left:max(0px,calc((100% - 1120px)/2))">
+
+<h2 style="font-size:24px;margin:18px 0 8px">Overview</h2>
+<p class="mute">In a six-hour practical exam during my iTest traineeship, I built a complete production-style test program for the Texas Instruments SN74HC595, an 8-bit serial-in, parallel-out shift register, in SmarTest on the Advantest V93000. The program tests four devices at once (four sites). I set up the device from scratch, including pins, tester channels, levels, timing and wavetables. I then wrote four test methods as custom C++ code, because the built-in tests were not allowed.</p>
+<div class="pstats"><div><b>4 sites</b><span>tested in parallel</span></div><div><b>14 pins</b><span>mapped to tester channels</span></div><div><b>5 MHz</b><span>pattern speed, 200 ns period</span></div><div><b>4 tests</b><span>written as custom C++</span></div></div>
+
+<div class="figs2">
+  <figure><img class="wide" src="images/v93k-testflow.png" alt="SmarTest test flow: continuity, power short, IDDQ and character test" width="295" height="273" loading="lazy"><figcaption>The test flow in SmarTest. The device runs through continuity, power short, IDDQ and the character test in order.</figcaption></figure>
+  <div>
+    <h3 style="margin:0 0 6px">The task</h3>
+    <ul>
+      <li><strong>Device setup:</strong> define all 14 pins and assign tester channels for all four sites from the load board table. Create pin groups, level and timing specifications (VCC 4 V, 5 MHz clock) and wavetables.</li>
+      <li><strong>Continuity, power short and dynamic IDDQ:</strong> write each as a custom test method with limits and a pass/fail data log for every site.</li>
+      <li><strong>Character test:</strong> write one character from my name into the shift register on each site, capture the parallel output with Digital Capture, and print it on the console.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 style="font-size:24px;margin:34px 0 8px">Device setup</h2>
+<figure style="margin:12px 0 0"><div class="scroll"><img src="images/v93k-pins.png" alt="Digital pin table with tester channels for four sites" width="773" height="322" loading="lazy" style="display:block;min-width:620px;width:100%;height:auto"></div><figcaption>Pin configuration. Each of the 14 device pins is mapped to its tester channel on all four sites, following the load board table.</figcaption></figure>
+<div class="grid2" style="margin-top:22px;align-items:start">
+  <div>
+    <h3 style="margin:0 0 6px">Levels</h3>
+    <ul>
+      <li>VCC is supplied from a DPS channel at 4 V, with a 200 mA current limit.</li>
+      <li>Input drive levels are VIH 4.0 V and VIL 0.1 V.</li>
+      <li>The output compare threshold is 2.0 V, used for both VOH and VOL.</li>
+      <li>There are two equation sets: one for continuity and one nominal set for functional tests.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin:0 0 6px">Timing and wavetables</h3>
+    <ul>
+      <li>The period is 200 ns (5 MHz).</li>
+      <li>Within each cycle, SER changes at 50 ns, giving 50 ns setup time before SRCLK rises at 100 ns. RCLK rises at 140 ns, and outputs are strobed at 190 ns (0.95 × period).</li>
+      <li>In the wavetables, clocks use a pulse code "p", inputs drive 0, 1 or Z, and outputs compare L, H or X. A capture code "C" stores the output for digital capture.</li>
+    </ul>
+  </div>
+</div>
+<h3 style="margin:26px 0 10px">Setup files</h3>
+<details class="src"><summary>Level equations <span>levels.txt · 50 lines</span></summary><pre class="code"><code>EQNSET 1 &quot;CONT&quot;
+SPECS
+VCC [v]
+VIH [v]
+VIL [v]
+VOH [v]
+VOL [v]
+
+DPSPINS VCC
+vout = VCC
+ilimit = 200
+offcurr = act_min
+vout_frc_rng = 7
+
+LEVELSET 1 &quot;CONT&quot;
+PINS input clk
+vih = VIH
+vil = VIL
+
+PINS output
+vol = VOL
+voh = VOH
+
+EQNSET 2 &quot;NOM&quot;
+SPECS
+VCC [v]
+VIH [v]
+VIL [v]
+VOH [v]
+VOL [v]
+
+DPSPINS VCC
+vout = VCC
+ilimit = 200
+offcurr = act_min
+vout_frc_rng = 7
+
+LEVELSET 1 &quot;NOM&quot;
+PINS input clk
+vih = VIH
+vil = VIL
+
+PINS output
+vol = VOL
+voh = VOH
+
+# ---- Level spec values (enter in the spec tool) ----
+#          VCC    VIH    VIL    VOH    VOL
+# 1 CONT   4.0    4.0    0.1    2.0    2.0
+# 2 NOM    4.0    4.0    0.1    2.0    2.0</code></pre></details>
+<details class="src"><summary>Timing equations <span>timing.txt · 48 lines</span></summary><pre class="code"><code>EQNSET 1 &quot;CONT&quot;
+SPECS
+per [ns]
+
+TIMINGSET 1 &quot;CONT&quot;
+period = per
+
+PINS input clk
+d1 = 0
+
+PINS output
+r1 = 0
+
+EQNSET 2 &quot;NOM&quot;
+SPECS
+per [ns]
+tsetup [ns]
+
+TIMINGSET 1 &quot;NOM&quot;
+period = per
+
+PINS SRCLK
+d1 = 0
+d2 = per/2
+
+PINS RCLK
+d1 = 40
+d2 = (per/2)+40
+
+PINS SRCLR_ OE_
+d1 = 0
+
+PINS SER
+d1 = per/2-tsetup
+
+PINS output
+r1 = 0.95*per
+
+# ---- Timing spec values (enter in the spec tool) ----
+#          per    tsetup
+# 1 CONT   200    -
+# 2 NOM    200    50
+#
+# NOM edges at 5 MHz:
+#   SER changes    50 ns
+#   SRCLK rises   100 ns
+#   RCLK rises    140 ns
+#   strobe        190 ns</code></pre></details>
+<details class="src"><summary>Wavetables <span>wavetable.txt · 24 lines</span></summary><pre class="code"><code>WAVETBL &quot;CONT&quot;
+
+PINS input clk
+0 &quot;d1:0&quot; 0
+
+PINS output
+0 &quot;r1:L&quot; L
+
+WAVETBL &quot;NOM&quot;
+
+PINS clk
+0 &quot;d1:0 d2:0&quot; 0
+1 &quot;d1:0 d2:1&quot; p
+
+PINS input
+0 &quot;d1:0&quot; 0
+1 &quot;d1:1&quot; 1
+2 &quot;d1:Z&quot; Z
+
+PINS output
+0 &quot;r1:L&quot; L
+1 &quot;r1:H&quot; H
+2 &quot;r1:X&quot; X
+3 &quot;r1:C&quot; C</code></pre></details>
+
+<h2 style="font-size:24px;margin:34px 0 8px">The tests</h2>
+<table class="res st" style="margin-top:8px"><thead><tr><th>Test</th><th>What it checks</th><th>How it works</th></tr></thead><tbody>
+<tr><td><strong>Continuity</strong></td><td>Every pin is connected to the tester, with no opens or shorts.</td><td>The PMU forces −100 µA and then +100 µA into each pin and measures the voltage across the protection diodes. Each pin is measured individually on all four sites, then returned to 0 V.</td></tr>
+<tr><td><strong>Power short</strong></td><td>VCC is not shorted to ground.</td><td>All 14 signal pins are held at 0 V and VCC is brought to a low power-short condition. After a 5 ms settling time, the DPS measures the VCC current against limits of −10 µA to +10 µA.</td></tr>
+<tr><td><strong>Dynamic IDDQ</strong></td><td>Quiescent supply current after the device has been exercised.</td><td>With VCC at 4 V, the functional pattern runs first. After a 5 ms wait, the DPS takes 64 averaged samples of VCC current. The limits are −100 µA to +100 µA, and each site is logged with its value and the limits.</td></tr>
+<tr><td><strong>Character test</strong></td><td>Serial data shifts in and appears correctly on the parallel outputs.</td><td>A different character from my name is written on each site: S, H, R and A. The program then captures QA–QH and checks that the byte read back matches.</td></tr>
+</tbody></table>
+
+<h2 style="font-size:24px;margin:34px 0 8px">Character test in detail</h2>
+<div class="figs2">
+  <figure><div class="scroll"><img src="images/v93k-pattern.png" alt="Functional pattern char_test with SER, SRCLK, RCLK and capture vectors" width="574" height="398" loading="lazy" style="display:block;min-width:460px;width:100%;height:auto"></div><figcaption>The char_test pattern for site 1. Vectors 1–8 shift the bits of “S” (0101 0011) into SER with an SRCLK pulse each. Vector 9 pulses RCLK to latch the data, and vector 10 captures QA–QH.</figcaption></figure>
+  <div>
+    <ol>
+      <li><strong>Pick a character per site:</strong> each site gets one letter of my name (S, H, R, A).</li>
+      <li><strong>Convert to bits:</strong> the character's ASCII code is split into 8 bits, most significant bit first.</li>
+      <li><strong>Edit the pattern for each site:</strong> VEC_LABEL_EDIT writes these bits into the SER column of vectors 1–8. Each site gets its own data from the same pattern.</li>
+      <li><strong>Shift and latch:</strong> SRCLK clocks each bit in, then RCLK copies the byte to the outputs. OE_ is held low and SRCLR_ high throughout.</li>
+      <li><strong>Capture and check:</strong> Digital Capture stores QA–QH in a vector variable. The program rebuilds the byte with QH as the MSB and converts it back to a character. It prints the result with the site number and judges it against the character that was written.</li>
+    </ol>
+  </div>
+</div>
+
+<h3 style="margin:32px 0 10px">Full source code</h3>
+<details class="src"><summary>Continuity test <span>continuity.cpp · 74 lines</span></summary><pre class="code"><code>#include &quot;testmethod.hpp&quot;
+#include &quot;rdi.hpp&quot;
+
+//for test method API interfaces (any other include should be added above this line)
+#include &quot;mapi.hpp&quot;
+using namespace std;
+
+/**
+ * Test method class.
+ *
+ * For each testsuite using this test method, one object of this
+ * class is created.
+ */
+class continuity: public testmethod::TestMethod {
+
+protected:
+  /**
+   *Initialize the parameter interface to the testflow.
+   *This method is called just once after a testsuite is created.
+   */
+  virtual void initialize()
+  {
+    //Add your initialization code here
+    //Note: Test Method API should not be used in this method!
+  }
+
+  /**
+   *This test is invoked per site.
+   */
+  virtual void run()
+  {
+      const int N = 14;
+      const string PIN[N] = {&quot;OE_&quot;, &quot;QA&quot;, &quot;QB&quot;, &quot;QC&quot;, &quot;QD&quot;, &quot;QE&quot;, &quot;QF&quot;, &quot;QG&quot;, &quot;QH&quot;,
+                             &quot;QH_&quot;, &quot;RCLK&quot;, &quot;SER&quot;, &quot;SRCLK&quot;, &quot;SRCLR_&quot;};
+      RDI_INIT();
+
+      ON_FIRST_INVOCATION_BEGIN();
+      CONNECT();
+      for (int i = 0; i &lt; N; ++i) {
+          rdi.dc(PIN[i] + &quot;_neg&quot;).pin(PIN[i]).iForce(-100e-6).vMeas().measWait(0.001).execute();
+          rdi.dc(PIN[i] + &quot;_pos&quot;).pin(PIN[i]).iForce(100e-6).vMeas().measWait(0.001).execute();
+          rdi.dc().pin(PIN[i]).vForce(0 V).execute();
+      }
+      ON_FIRST_INVOCATION_END();
+
+      for (int i = 0; i &lt; N; ++i) {
+          double neg = rdi.id(PIN[i] + &quot;_neg&quot;).getValue(PIN[i]);
+          double pos = rdi.id(PIN[i] + &quot;_pos&quot;).getValue(PIN[i]);
+          cout &lt;&lt; &quot;Site &quot; &lt;&lt; CURRENT_SITE_NUMBER() &lt;&lt; &quot;  &quot; &lt;&lt; PIN[i]
+               &lt;&lt; &quot;  neg: &quot; &lt;&lt; neg &lt;&lt; &quot; V  pos: &quot; &lt;&lt; pos &lt;&lt; &quot; V&quot; &lt;&lt; endl;
+      }
+  }
+
+  /**
+   *This function will be invoked once the specified parameter&#x27;s value is changed.
+   *@param parameterIdentifier
+   */
+  virtual void postParameterChange(const string&amp; parameterIdentifier)
+  {
+    //Add your code
+    //Note: Test Method API should not be used in this method!
+    return;
+  }
+
+  /**
+   *This function will be invoked once the Select Test Method Dialog is opened.
+   */
+  virtual const string getComment() const
+  {
+    string comment = &quot; please add your comment for this method.&quot;;
+    return comment;
+  }
+};
+REGISTER_TESTMETHOD(&quot;continuity&quot;, continuity);</code></pre></details>
+<details class="src"><summary>Power short test <span>power_short.cpp · 85 lines</span></summary><pre class="code"><code>#include &quot;testmethod.hpp&quot;
+#include &quot;rdi.hpp&quot;
+#include &lt;iostream&gt;
+#include &quot;mapi.hpp&quot;
+
+using namespace std;
+
+class power_short: public testmethod::TestMethod {
+
+protected:
+
+  virtual void initialize()
+  {
+  }
+
+  virtual void run()
+  {
+    // Current limits: -10 uA to +10 uA
+    const double lowLimit = -10e-6;
+    const double highLimit = 10e-6;
+
+    DPS_TASK dps;
+
+    RDI_INIT();
+
+    ON_FIRST_INVOCATION_BEGIN();
+
+    DISCONNECT();
+    CONNECT();      // VCC = 0.4 V from level spec
+
+    // Set all signal pins to 0 V
+    rdi.dc().pin(&quot;OE_,QA,QB,QC,QD,QE,QF,QG,QH,QH_,RCLK,SER,SRCLK,SRCLR_&quot;)
+        .vForce(0 V)
+        .execute();
+
+    ON_FIRST_INVOCATION_END();
+
+    // Wait 5 ms, then measure VCC current (each site separately)
+    dps.pin(&quot;VCC&quot;).min(-10 uA).max(10 uA);
+    dps.wait(5 ms);
+    dps.execMode(TM::PVAL);
+    dps.trigMode(TM::INTERNAL);
+    dps.execute();
+
+    // Read measured current
+    double result_VCC = dps.getValue(&quot;VCC&quot;);
+
+    // Current limit checking
+    bool pass_VCC =
+        (result_VCC &gt;= lowLimit &amp;&amp;
+         result_VCC &lt;= highLimit);
+
+    TESTSET().cont(TRUE).judgeAndLog_ParametricTest(
+        &quot;VCC&quot;, &quot;Power_Short&quot;,
+        LIMIT(TM::GE, lowLimit, TM::LE, highLimit), result_VCC);
+
+    cout &lt;&lt; &quot;============================&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;POWER SHORT TEST&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;============================&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Site: &quot; &lt;&lt; CURRENT_SITE_NUMBER() &lt;&lt; endl;
+    cout &lt;&lt; &quot;DPS Pin: VCC&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Force Voltage: 0.4 V&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Measured Current: &quot; &lt;&lt; result_VCC * 1e6 &lt;&lt; &quot; uA&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Lower Limit: -10 uA&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Upper Limit: +10 uA&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Power Short Result: &quot;
+         &lt;&lt; (pass_VCC ? &quot;PASS&quot; : &quot;FAIL&quot;) &lt;&lt; endl;
+    cout &lt;&lt; &quot;============================&quot; &lt;&lt; endl;
+
+    return;
+  }
+
+  virtual void postParameterChange(
+      const string&amp; parameterIdentifier)
+  {
+    return;
+  }
+
+  virtual const string getComment() const
+  {
+    return &quot;Four Site Power Short Test&quot;;
+  }
+};
+
+REGISTER_TESTMETHOD(&quot;powershort&quot;, power_short);</code></pre></details>
+<details class="src"><summary>Dynamic IDDQ test <span>iddq.cpp · 63 lines</span></summary><pre class="code"><code>#include &quot;testmethod.hpp&quot;
+#include &lt;iostream&gt;
+#include &quot;mapi.hpp&quot;
+
+using namespace std;
+
+class iddq: public testmethod::TestMethod {
+
+protected:
+
+  virtual void initialize()
+  {
+  }
+
+  virtual void run()
+  {
+    // Current limits: -100 uA to +100 uA
+    const double lowLimit = -100e-6;
+    const double highLimit = 100e-6;
+
+    DPS_TASK dps;
+
+    ON_FIRST_INVOCATION_BEGIN();
+    DISCONNECT();
+    CONNECT();              // VCC = 4 V, level and timing spec from the test suite
+    FUNCTIONAL_TEST();      // run the pattern selected in the test suite
+    ON_FIRST_INVOCATION_END();
+
+    // Wait 5 ms, then measure VCC current (each site separately)
+    dps.pin(&quot;VCC&quot;).min(-100 uA).max(100 uA);
+    dps.wait(5 ms);
+    dps.samples(64);
+    dps.execMode(TM::PVAL);
+    dps.trigMode(TM::INTERNAL);
+    dps.execute();
+
+    double result = dps.getValue(&quot;VCC&quot;);
+    bool pass = (result &gt;= lowLimit &amp;&amp; result &lt;= highLimit);
+
+    TESTSET().cont(TRUE).judgeAndLog_ParametricTest(
+        &quot;VCC&quot;, &quot;IDDQ&quot;,
+        LIMIT(TM::GE, lowLimit, TM::LE, highLimit), result);
+
+    cout &lt;&lt; &quot;Site &quot; &lt;&lt; CURRENT_SITE_NUMBER() &lt;&lt; &quot;  IDDQ  VCC  &quot;
+         &lt;&lt; result * 1e6 &lt;&lt; &quot; uA  [&quot; &lt;&lt; lowLimit * 1e6 &lt;&lt; &quot; uA, &quot;
+         &lt;&lt; highLimit * 1e6 &lt;&lt; &quot; uA]  &quot;
+         &lt;&lt; (pass ? &quot;PASS&quot; : &quot;FAIL&quot;) &lt;&lt; endl;
+
+    return;
+  }
+
+  virtual void postParameterChange(const string&amp; parameterIdentifier)
+  {
+    return;
+  }
+
+  virtual const string getComment() const
+  {
+    return &quot;Four Site IDDQ Test&quot;;
+  }
+};
+
+REGISTER_TESTMETHOD(&quot;iddq&quot;, iddq);</code></pre></details>
+<details class="src"><summary>Character test with digital capture <span>char_test.cpp · 71 lines</span></summary><pre class="code"><code>#include &quot;testmethod.hpp&quot;
+
+//for test method API interfaces (any other include should be added above this line)
+#include &quot;mapi.hpp&quot;
+#include &quot;rdi.hpp&quot;
+#include &lt;stdio.h&gt;
+using namespace std;
+
+class char_test: public testmethod::TestMethod {
+
+protected:
+  virtual void initialize()
+  {
+  }
+
+  virtual void run()
+  {
+    const string pattern = &quot;char_test&quot;;     // pattern label
+    const string capVar  = &quot;vv_char_test2&quot;;  // digital capture variable
+    const char   NAME[5] = {&#x27; &#x27;, &#x27;S&#x27;, &#x27;H&#x27;, &#x27;R&#x27;, &#x27;A&#x27;};   // sites 1-4
+
+    RDI_INIT();
+
+    ON_FIRST_INVOCATION_BEGIN();
+    CONNECT();
+
+    // Write one character per site into SER, vectors 1-8, MSB first
+    VEC_LABEL_EDIT serEdit(pattern, &quot;SER&quot;);
+
+    FOR_EACH_SITE_BEGIN();
+    char c = NAME[CURRENT_SITE_NUMBER()];
+    VECTOR_DATA bits[8];
+    for (int i = 0; i &lt; 8; ++i) {
+      VECTOR_DATA one = {i + 1, (c &gt;&gt; (7 - i)) &amp; 1};
+      bits[i] = one;
+    }
+    serEdit.downloadUserVectors(bits, 8);
+    FOR_EACH_SITE_END();
+
+    RDI_BEGIN();
+    rdi.digCap(&quot;cap&quot;).label(pattern).vecVar(capVar).execute();
+    RDI_END();
+    ON_FIRST_INVOCATION_END();
+
+    // Read the captured byte (QH = MSB, QA = LSB), once per site
+    int site = CURRENT_SITE_NUMBER();
+    ARRAY_I data = rdi.id(&quot;cap&quot;).getVectorFromVV(capVar);
+    int value = (data.size() &gt; 0) ? data[data.size() - 1] : -1;
+    bool pass = (value == NAME[site]);
+
+    cout &lt;&lt; &quot;Site  &quot; &lt;&lt; site &lt;&lt; &quot;:   &quot;;
+    if (value &gt;= 32 &amp;&amp; value &lt; 127) cout &lt;&lt; (char)value;
+    else                            cout &lt;&lt; &quot;?&quot;;
+    cout &lt;&lt; &quot;   raw: &quot; &lt;&lt; data &lt;&lt; &quot;   &quot; &lt;&lt; (pass ? &quot;PASS&quot; : &quot;FAIL&quot;) &lt;&lt; endl;
+
+    TESTSET().cont(TRUE).judgeAndLog_ParametricTest(
+        &quot;QA&quot;, &quot;Char_Test&quot;, LIMIT(TM::GE, NAME[site], TM::LE, NAME[site]), value);
+    return;
+  }
+
+  virtual void postParameterChange(const string&amp; parameterIdentifier)
+  {
+    return;
+  }
+
+  virtual const string getComment() const
+  {
+    return &quot;Shift register character test&quot;;
+  }
+};
+REGISTER_TESTMETHOD(&quot;char_test&quot;, char_test);</code></pre></details>
+
+<div class="grid2" style="margin-top:30px;align-items:start">
+  <div>
+    <h3 style="margin:0 0 6px">Tools</h3>
+    <div class="tags"><span>Advantest V93000</span><span>SmarTest</span><span>C++ test methods</span><span>Digital Capture</span><span>VEC_LABEL_EDIT</span><span>DPS / PMU</span></div>
+  </div>
+  <div>
+    <h3 style="margin:0 0 6px">What I learned</h3>
+    <ul>
+      <li>How a test program is built in layers, from pins and channels through levels and timing to wavetables, patterns and test methods.</li>
+      <li>How parametric tests (continuity, power short, IDDQ) differ from functional tests, and why they run first.</li>
+      <li>How to drive different data on each site from one pattern, and how to read the device back with Digital Capture.</li>
+    </ul>
+  </div>
+</div>
+<p style="margin-top:28px"><a class="back" href="index.html#projects">← Back to all projects</a></p>
+</div></section>
+<footer id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="big" href="mailto:shrabani.eee@gmail.com">shrabani.eee@gmail.com</a>
+  </div>
+  <dl>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shrabani-paul-dipi-a0242b252">shrabani-paul-dipi</a></dd>
+    <dt>Location</dt><dd>Dhaka, Bangladesh</dd>
+  </dl>
+  <div class="end">© 2026 Shrabani Paul Dipi</div>
+</div></footer>
+</body>
+</html>
