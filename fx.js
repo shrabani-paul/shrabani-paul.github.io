@@ -15,7 +15,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // reveal on scroll
-  const auto = '.gitem, .vcard, .band h2, .tl > li, .pcard, .xcard, .panel, .feature, .sub, .skills > div, .interests, .about p, figure, .fcard, .wcard, .jstep, .cta-inner, table, details, .sec-head, .rtxt, .rart img, .marquee';
+  const auto = '.dcert, .gitem, .vcard, .band h2, .tl > li, .pcard, .xcard, .panel, .feature, .sub, .skills > div, .interests, .about p, figure, .fcard, .wcard, .jstep, .cta-inner, table, details, .sec-head, .rtxt, .rart img, .marquee';
   document.querySelectorAll(auto).forEach(el => { if (!el.closest('.hero, .h-hero')) el.classList.add('rv'); });
   const groups = new Map();
   document.querySelectorAll('.rv').forEach(el => {

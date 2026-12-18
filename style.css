@@ -503,3 +503,8 @@ body.studio figure.dhero{padding:0;overflow:hidden;border-radius:12px}
 #vd .vwrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block;background:#000}
 #vd .lb-x{position:absolute;top:-44px;right:0}
 .fest{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fest .gitem{margin:0}@media(max-width:640px){.fest{grid-template-columns:1fr}}
+.dcerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.dcert{display:flex;flex-direction:column;background:var(--hsurf,#11141a);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit!important;transition:border-color .3s,transform .3s}
+.dcert:hover{border-color:#34507a;transform:translateY(-4px)}
+.dcert img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;background:#fff}
+.dcert span{padding:14px 16px 16px;font-size:13.5px;color:var(--mute)}.dcert b{display:block;color:#fff;font:700 16px var(--hf);margin-bottom:4px}

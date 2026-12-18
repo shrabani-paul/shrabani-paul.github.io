@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body class="studio">
 <nav aria-label="Site"><div class="wrap">
@@ -24,18 +24,25 @@
 <section class="band dance" aria-labelledby="page-h"><div class="wrap">
   <div class="dance-intro">
     <div>
-      <p class="lead2">I have trained in dance since 2012 and perform on stage in Kathak, Odissi and contemporary dance. Since February 2023 I have also taught as a dance instructor at the Bengal Academy of Fine Arts.</p>
-      <p>As an instructor, I plan routines for recitals and performances, conduct exams and coach students with constructive feedback. Dance taught me the same things engineering asks for: patience, precision and practice until the details are right.</p>
+      <p class="lead2">I have trained in dance since 2012 and perform on stage in Kathak, Odissi and contemporary dance. Since February 2023 I have also worked as a full-time dance trainer at the Bengal Academy of Fine Arts (BAFA).</p>
+      <p>As a trainer, I plan routines for recitals and performances, conduct exams and coach students with constructive feedback. Dance taught me the same things engineering asks for: patience, precision and practice until the details are right.</p>
       <ul class="dfacts">
         <li><b>Styles</b><span>Kathak, Odissi, contemporary</span></li>
         <li><b>Training</b><span>Since 2012: a local dance institute, then the Bengal Academy of Fine Arts (BAFA), and the Bangladesh Shilpakala Academy</span></li>
         <li><b>2024</b><span>Took part in the International Dance Festival in India</span></li>
-        <li><b>Since 2023</b><span>Dance instructor, Bengal Academy of Fine Arts</span></li>
+        <li><b>Since 2023</b><span>Full-time dance trainer, Bengal Academy of Fine Arts</span></li>
+        <li><b>2022</b><span>Four-year certificate course in dance, BAFA: A+, GPA 5.00 out of 5.00</span></li>
         <li><b>Award</b><span>1st place in dance, Holy Cross College co-curricular competition</span></li>
       </ul>
       <a class="btn pri" href="https://www.youtube.com/@ShrabaniPaul">Visit my YouTube channel →</a>
     </div>
     <figure class="dhero"><img src="images/dance/d5.jpg" alt="Shrabani Paul Dipi performing Kathak" width="853" height="1280"></figure>
+  </div>
+
+  <h2 class="dh">Certificates</h2>
+  <div class="dcerts">
+    <a class="dcert" href="images/dance/bafa-certificate.jpg"><img src="images/dance/bafa-certificate-thumb.jpg" alt="BAFA four-year dance certificate" loading="lazy"><span><b>Four-year certificate course in dance</b>Bengal Academy of Fine Arts, 2022 · A+, GPA 5.00/5.00</span></a>
+    <a class="dcert" href="images/dance/bafa-letter.jpg"><img src="images/dance/bafa-letter-thumb.jpg" alt="BAFA letter confirming full-time dance trainer since February 2023" loading="lazy"><span><b>Letter of employment</b>BAFA confirms my role as a full-time dance trainer since February 2023</span></a>
   </div>
 
   <h2 class="dh">International Dance Festival 2024</h2>
@@ -58,7 +65,7 @@
 document.querySelectorAll('.vcard').forEach(b=>b.addEventListener('click',()=>{w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${b.querySelector('b').textContent}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;d.showModal();}));
 const close=()=>{d.close();w.innerHTML='';};d.querySelector('.lb-x').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close();});d.addEventListener('close',()=>w.innerHTML='');
 const lb=document.getElementById('lb');if(lb&&lb.showModal){const im=lb.querySelector('img'),cap=lb.querySelector('p');
-document.querySelectorAll('.gitem').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.getAttribute('href');im.alt=cap.textContent=a.querySelector('img').alt;lb.showModal();}));}})();
+document.querySelectorAll('.gitem, .dcert').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.getAttribute('href');im.alt=cap.textContent=a.querySelector('img').alt;lb.showModal();}));}})();
 </script>
 
 <footer class="sfoot" id="contact"><div class="h-wrap">
