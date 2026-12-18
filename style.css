@@ -429,3 +429,12 @@ body.studio footer.sfoot a{color:inherit}
 body.studio footer.sfoot .hb.pri{color:#06121f!important}
 :root[data-theme] body.studio .interests{background:var(--hsurf);color:var(--hink);border-color:var(--hline);border-left-color:var(--hsky)}
 body.studio .tags span,body.studio .skills .tags span{font:500 13px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+/* inner page header: circuit photo again */
+body.studio .page-head{background:linear-gradient(90deg,rgb(7 10 16/.95) 0%,rgb(7 10 16/.84) 50%,rgb(7 10 16/.55) 100%),url(images/hero-circuit.jpg) center 60%/cover no-repeat #0b0d11}
+.cta-inner.small{align-items:center;padding-bottom:clamp(32px,4vw,48px)}
+.fmail{font:700 clamp(22px,2.8vw,34px) var(--hf);color:#fff!important;text-decoration:none;letter-spacing:-.02em;border-bottom:1px solid var(--hsky);transition:color .2s}
+.fmail:hover{color:var(--hsky)!important}
+body.studio nav .me{color:#fff}
+body.studio nav .links a{color:#b9c6d8}
+body.studio nav .links a:hover,body.studio nav .links a[aria-current=page]{color:#fff}
+body.studio .flinks a{color:#c9d1dd}body.studio .flinks a:hover{color:var(--hsky)}
