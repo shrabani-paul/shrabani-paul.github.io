@@ -502,3 +502,4 @@ body.studio figure.dhero{padding:0;overflow:hidden;border-radius:12px}
 #vd{border:0;padding:0;background:transparent;width:min(96vw,1100px);overflow:visible}#vd::backdrop{background:rgb(0 0 0/.85)}
 #vd .vwrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block;background:#000}
 #vd .lb-x{position:absolute;top:-44px;right:0}
+.fest{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fest .gitem{margin:0}@media(max-width:640px){.fest{grid-template-columns:1fr}}
